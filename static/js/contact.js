@@ -53,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (errorBox) {
           errorBox.textContent = err.message || 'Unable to reach server. Please try again.';
           errorBox.classList.remove('hidden');
+          errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       } finally {
         btn.disabled = false;

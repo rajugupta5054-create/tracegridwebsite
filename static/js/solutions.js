@@ -81,9 +81,9 @@ function openBlueprint(index) {
       </div>
     </div>
 
-    <div class="pt-4 border-t border-slate-800 flex justify-end gap-3">
-      <button onclick="closeBlueprintModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm cursor-pointer">Close</button>
-      <a href="/contact" class="px-5 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-semibold">Discuss This Solution</a>
+    <div class="pt-4 border-t border-slate-800 flex flex-wrap justify-end gap-3">
+      <button onclick="closeBlueprintModal()" class="min-h-[44px] px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm cursor-pointer">Close</button>
+      <a href="/contact" class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-semibold">Discuss This Solution</a>
     </div>
   `;
 

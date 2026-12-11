@@ -30,12 +30,13 @@ function renderSharedChrome() {
       return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
     }).join('');
 
+    headerMount.className = 'min-h-[80px] lg:min-h-[96px]';
     headerMount.innerHTML = `
       <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex items-center justify-between h-20 lg:h-24">
+          <div class="flex items-center justify-between h-20 lg:h-24 gap-3">
             <a href="/" class="flex items-center group focus:outline-none shrink-0">
-              <img src="/assets/tracegrid-logo.png" alt="TraceGrid Solutions" class="h-12 sm:h-14 lg:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]" />
+              <img src="/assets/tracegrid-logo.png" alt="TraceGrid Solutions" class="h-11 sm:h-14 lg:h-16 w-auto max-w-[190px] sm:max-w-none object-contain transition-transform duration-200 group-hover:scale-[1.02]" />
             </a>
 
             <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium">
@@ -57,7 +58,7 @@ function renderSharedChrome() {
               </a>
             </div>
 
-            <button id="mobile-menu-btn" class="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70" aria-label="Toggle Menu">
+            <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70" aria-label="Toggle Menu" aria-expanded="false">
               <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
@@ -68,9 +69,9 @@ function renderSharedChrome() {
           </div>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden bg-[#0c1220]/98 backdrop-blur-xl border-b border-slate-800 px-4 py-4 space-y-1.5 shadow-2xl">
+        <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-800 px-4 py-4 space-y-1.5 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
           ${mobileLinks}
-          <button type="button" onclick="openTrackerModal()" class="w-full text-left px-3.5 py-3 rounded-lg text-base text-teal-300 hover:bg-slate-800 cursor-pointer">Track Request Status</button>
+          <button type="button" onclick="closeMobileMenu(); openTrackerModal();" class="w-full text-left px-3.5 py-3 rounded-lg text-base text-teal-300 hover:bg-slate-800 cursor-pointer">Track Request Status</button>
           <a href="/contact" class="mobile-nav-link block px-3.5 py-3 rounded-xl bg-teal-500 text-slate-950 font-semibold text-base text-center mt-2">Schedule Consultation</a>
         </div>
       </header>
@@ -79,10 +80,10 @@ function renderSharedChrome() {
 
   if (footerMount) {
     footerMount.innerHTML = `
-      <footer class="border-t border-slate-900 bg-[#070b14] py-10">
+      <footer class="border-t border-slate-900 bg-[#070b14] py-8 sm:py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-5 text-xs text-slate-400 text-center lg:text-left">
           <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
-            <img src="/assets/tracegrid-logo.png" alt="TraceGrid Solutions" class="h-12 sm:h-14 w-auto object-contain" />
+            <img src="/assets/tracegrid-logo.png" alt="TraceGrid Solutions" class="h-10 sm:h-12 w-auto object-contain" />
             <span class="hidden sm:inline text-slate-600">&bull;</span>
             <span>&copy; ${new Date().getFullYear()} TraceGrid Solutions. All rights reserved.</span>
           </div>
@@ -154,11 +155,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   if (navbar) {
     const onScroll = () => {
-      if (window.scrollY > 20) {
-        navbar.classList.add('bg-[#070b14]/92', 'backdrop-blur-xl', 'border-slate-800/80', 'shadow-lg');
+      if (window.scrollY > 16) {
+        navbar.classList.add('is-scrolled');
         navbar.classList.remove('border-transparent');
       } else {
-        navbar.classList.remove('bg-[#070b14]/92', 'backdrop-blur-xl', 'border-slate-800/80', 'shadow-lg');
+        navbar.classList.remove('is-scrolled');
         navbar.classList.add('border-transparent');
       }
     };
@@ -172,17 +173,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const iconOpen = document.getElementById('menu-icon-open');
   const iconClose = document.getElementById('menu-icon-close');
 
+  window.closeMobileMenu = () => {
+    if (!mobileMenu) return;
+    mobileMenu.classList.add('hidden');
+    if (iconOpen) iconOpen.classList.remove('hidden');
+    if (iconClose) iconClose.classList.add('hidden');
+    if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+  };
+
   const toggleMobile = (forceClose = false) => {
     if (!mobileMenu) return;
     const hidden = mobileMenu.classList.contains('hidden');
     if (forceClose || !hidden) {
-      mobileMenu.classList.add('hidden');
-      if (iconOpen) iconOpen.classList.remove('hidden');
-      if (iconClose) iconClose.classList.add('hidden');
+      window.closeMobileMenu();
     } else {
       mobileMenu.classList.remove('hidden');
       if (iconOpen) iconOpen.classList.add('hidden');
       if (iconClose) iconClose.classList.remove('hidden');
+      if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
     }
   };
 
@@ -191,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('click', () => toggleMobile(true));
   });
 
-  // Scroll Reveal
+  // Scroll Reveal (low threshold + safety fallback so mobile sections never stay invisible)
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver(
@@ -203,9 +211,13 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.01, rootMargin: '40px 0px' }
     );
     reveals.forEach((el) => obs.observe(el));
+    // Fallback for fast scrolling or mobile viewport edge cases
+    setTimeout(() => {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+    }, 900);
   } else {
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
@@ -291,12 +303,12 @@ async function performStatusLookup(refId, email, targetBoxId = 'tracker-result')
       ['Submitted', formattedDate],
     ].forEach(([label, value]) => {
       const row = document.createElement('div');
-      row.className = 'flex justify-between gap-4 text-xs';
+      row.className = 'flex flex-wrap justify-between gap-2 text-xs';
       const l = document.createElement('span');
       l.className = 'text-slate-400';
       l.textContent = label;
       const v = document.createElement('span');
-      v.className = 'text-slate-200 font-medium text-right';
+      v.className = 'text-slate-200 font-medium text-right break-words';
       v.textContent = value;
       row.appendChild(l);
       row.appendChild(v);

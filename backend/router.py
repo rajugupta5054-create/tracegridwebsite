@@ -21,6 +21,7 @@ from backend.storage import (
 PAGE_ROUTES = {
     "/": "pages/home.html",
     "/index.html": "pages/home.html",
+    "/pages/home.html": "pages/home.html",
     "/services": "pages/services.html",
     "/services.html": "pages/services.html",
     "/pages/services.html": "pages/services.html",
