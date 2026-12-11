@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: python server.py --public
+    startCommand: python3 server.py --public
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
