@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TraceGrid Solutions | Enterprise Software Engineering &amp; IT Consulting</title>
+  <link rel="icon" type="image/png" href="/assets/tracegrid-logo.png" />
+  <meta name="description" content="TraceGrid Solutions delivers custom enterprise software, modern web platforms, managed application support, and strategic IT consulting." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body data-page="home" class="text-slate-100 antialiased selection:bg-teal-400/25 selection:text-teal-200">
+
+  <div id="site-header"></div>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-32 lg:pb-24 corp-grid overflow-hidden">
+      <div class="absolute inset-0 ambient-brand pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-teal-500/30 text-xs font-medium tracking-wide text-teal-300 uppercase">
+              <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+              <span>Software Engineering &amp; IT Advisory</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-[3.3rem] font-extrabold text-white leading-[1.12]">
+              Enterprise Software Built for <span class="text-brand-gradient">Clarity, Scale &amp; Reliability.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              TraceGrid Solutions partners with ambitious organizations to design, build, and maintain mission-critical software applications, modern web platforms, and resilient IT infrastructure.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a href="/contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-sm sm:text-base transition-all shadow-lg shadow-teal-500/20">
+                <span>Schedule a Consultation</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="/solutions" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-100 font-medium text-sm sm:text-base transition-all">
+                <span>Explore Solutions</span>
+              </a>
+            </div>
+
+            <!-- Core Pillars Strip -->
+            <div class="pt-6 border-t border-slate-800/80 grid grid-cols-3 gap-4 sm:gap-5 max-w-lg">
+              <div>
+                <div class="text-xs font-medium uppercase tracking-wider text-teal-400">Custom Build</div>
+                <div class="text-xs sm:text-sm font-semibold text-white mt-1">Tailored Software</div>
+              </div>
+              <div>
+                <div class="text-xs font-medium uppercase tracking-wider text-sky-400">Modern Web</div>
+                <div class="text-xs sm:text-sm font-semibold text-white mt-1">Web Applications</div>
+              </div>
+              <div>
+                <div class="text-xs font-medium uppercase tracking-wider text-teal-400">Managed Care</div>
+                <div class="text-xs sm:text-sm font-semibold text-white mt-1">Dedicated Support</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Delivery Governance Panel -->
+          <div class="lg:col-span-6">
+            <div class="corp-card rounded-2xl p-5 sm:p-7 border border-slate-800 shadow-2xl">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800/80">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Delivery Methodology</span>
+                  <h2 class="font-display text-lg font-bold text-white mt-0.5">Structured Execution From Concept to Scale</h2>
+                </div>
+                <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-900 text-slate-400 border border-slate-800 shrink-0">5 Phases</span>
+              </div>
+
+              <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-5 gap-2 mb-5 pb-1" id="lifecycle-tabs">
+                <button class="stage-btn active rounded-xl p-2.5 text-left cursor-pointer shrink-0 min-w-[92px] sm:min-w-0 min-h-[52px]" data-stage="0">
+                  <span class="font-mono text-[10px] text-teal-400 block">01</span>
+                  <span class="text-xs font-semibold text-white">Discovery</span>
+                </button>
+                <button class="stage-btn rounded-xl p-2.5 text-left cursor-pointer shrink-0 min-w-[92px] sm:min-w-0 min-h-[52px]" data-stage="1">
+                  <span class="font-mono text-[10px] text-slate-400 block">02</span>
+                  <span class="text-xs font-semibold text-white">Design</span>
+                </button>
+                <button class="stage-btn rounded-xl p-2.5 text-left cursor-pointer shrink-0 min-w-[92px] sm:min-w-0 min-h-[52px]" data-stage="2">
+                  <span class="font-mono text-[10px] text-slate-400 block">03</span>
+                  <span class="text-xs font-semibold text-white">Build</span>
+                </button>
+                <button class="stage-btn rounded-xl p-2.5 text-left cursor-pointer shrink-0 min-w-[92px] sm:min-w-0 min-h-[52px]" data-stage="3">
+                  <span class="font-mono text-[10px] text-slate-400 block">04</span>
+                  <span class="text-xs font-semibold text-white">Deploy</span>
+                </button>
+                <button class="stage-btn rounded-xl p-2.5 text-left cursor-pointer shrink-0 min-w-[92px] sm:min-w-0 min-h-[52px]" data-stage="4">
+                  <span class="font-mono text-[10px] text-slate-400 block">05</span>
+                  <span class="text-xs font-semibold text-white">Support</span>
+                </button>
+              </div>
+
+              <div id="lifecycle-panel" class="rounded-xl bg-[#070b14]/90 border border-slate-800 p-5 space-y-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK NAVIGATION HUB -->
+    <section class="py-16 sm:py-20 border-t border-slate-900 bg-[#0a101d]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="text-xs font-semibold uppercase tracking-widest text-teal-400">Explore TraceGrid</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">
+            Everything You Need in One Clean Experience
+          </h2>
+          <p class="text-slate-400 mt-2.5 text-sm sm:text-base">
+            Jump directly to our engineering services, solution architectures, company FAQ, or client support portal.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <a href="/services" class="corp-card rounded-2xl p-6 block reveal">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-400 mb-2">01 &middot; Services</div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Capabilities &amp; Retainers</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Custom software, web platforms, managed application care, and flexible engagement models.
+            </p>
+            <span class="text-xs font-semibold text-teal-300">Explore Services &rarr;</span>
+          </a>
+
+          <a href="/solutions" class="corp-card rounded-2xl p-6 block reveal">
+            <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">02 &middot; Solutions</div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">System Blueprints</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Inspect how we architect operations suites, customer SaaS portals, and legacy upgrades.
+            </p>
+            <span class="text-xs font-semibold text-sky-300">View Blueprints &rarr;</span>
+          </a>
+
+          <a href="/about" class="corp-card rounded-2xl p-6 block reveal">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-400 mb-2">03 &middot; Company</div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">About Us &amp; FAQ</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Our engineering standards, IP ownership policy, and answers to common client questions.
+            </p>
+            <span class="text-xs font-semibold text-teal-300">Read About &amp; FAQ &rarr;</span>
+          </a>
+
+          <a href="/contact" class="corp-card rounded-2xl p-6 block reveal border-teal-500/30">
+            <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">04 &middot; Client Portal</div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Contact &amp; Track Request</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Start a consultation, message on WhatsApp, or track an existing Reference ID live.
+            </p>
+            <span class="text-xs font-semibold text-teal-300">Open Contact Portal &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/home.js"></script>
+</body>
+</html>

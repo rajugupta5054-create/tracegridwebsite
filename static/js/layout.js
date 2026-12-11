@@ -1,0 +1,364 @@
+// Shared Layout, Navigation, Footer, Tracker Modal & Legal Modal across all pages
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'services', label: 'Services', href: '/services' },
+  { id: 'solutions', label: 'Solutions', href: '/solutions' },
+  { id: 'about', label: 'About & FAQ', href: '/about' },
+  { id: 'contact', label: 'Contact', href: '/contact' },
+];
+
+function renderSharedChrome() {
+  const activePage = document.body.dataset.page || 'home';
+  const headerMount = document.getElementById('site-header');
+  const footerMount = document.getElementById('site-footer');
+
+  if (headerMount) {
+    const desktopLinks = NAV_ITEMS.map((item) => {
+      const isActive = item.id === activePage;
+      const cls = isActive
+        ? 'text-teal-400 font-semibold relative after:absolute after:-bottom-1.5 after:inset-x-0 after:h-0.5 after:bg-teal-400 after:rounded-full'
+        : 'text-slate-300 hover:text-teal-400 transition-colors';
+      return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    }).join('');
+
+    const mobileLinks = NAV_ITEMS.map((item) => {
+      const isActive = item.id === activePage;
+      const cls = isActive
+        ? 'mobile-nav-link block px-3.5 py-3 rounded-lg text-base font-semibold bg-teal-500/10 text-teal-300 border border-teal-500/30'
+        : 'mobile-nav-link block px-3.5 py-3 rounded-lg text-base text-slate-200 hover:bg-slate-800';
+      return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    }).join('');
+
+    headerMount.innerHTML = `
+      <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-20 lg:h-24">
+            <a href="/" class="flex items-center group focus:outline-none shrink-0">
+              <img src="/assets/tracegrid-logo.png" alt="TraceGrid Solutions" class="h-12 sm:h-14 lg:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]" />
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium">
+              ${desktopLinks}
+            </nav>
+
+            <div class="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
+              <button type="button" onclick="openTrackerModal()" class="inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-2.5 rounded-lg border border-slate-700 hover:border-teal-400/60 text-slate-200 hover:text-teal-300 font-medium text-sm transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                <span>Track Request</span>
+              </button>
+              <a href="/contact" class="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-teal-500/15">
+                <span>Schedule Consultation</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70" aria-label="Toggle Menu">
+              <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0c1220]/98 backdrop-blur-xl border-b border-slate-800 px-4 py-4 space-y-1.5 shadow-2xl">
+          ${mobileLinks}
+          <button type="button" onclick="openTrackerModal()" class="w-full text-left px-3.5 py-3 rounded-lg text-base text-teal-300 hover:bg-slate-800 cursor-pointer">Track Request Status</button>
+          <a href="/contact" class="mobile-nav-link block px-3.5 py-3 rounded-xl bg-teal-500 text-slate-950 font-semibold text-base text-center mt-2">Schedule Consultation</a>
+        </div>
+      </header>
+    `;
+  }
+
+  if (footerMount) {
+    footerMount.innerHTML = `
+      <footer class="border-t border-slate-900 bg-[#070b14] py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-5 text-xs text-slate-400 text-center lg:text-left">
+          <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+            <img src="/assets/tracegrid-logo.png" alt="TraceGrid Solutions" class="h-12 sm:h-14 w-auto object-contain" />
+            <span class="hidden sm:inline text-slate-600">&bull;</span>
+            <span>&copy; ${new Date().getFullYear()} TraceGrid Solutions. All rights reserved.</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <a href="/" class="hover:text-teal-400 transition-colors py-1">Home</a>
+            <span class="text-slate-600">&bull;</span>
+            <a href="/services" class="hover:text-teal-400 transition-colors py-1">Services</a>
+            <span class="text-slate-600">&bull;</span>
+            <a href="/solutions" class="hover:text-teal-400 transition-colors py-1">Solutions</a>
+            <span class="text-slate-600">&bull;</span>
+            <a href="/about" class="hover:text-teal-400 transition-colors py-1">About</a>
+            <span class="text-slate-600">&bull;</span>
+            <a href="/contact" class="hover:text-teal-400 transition-colors py-1">Contact</a>
+            <span class="text-slate-600">&bull;</span>
+            <button type="button" onclick="openLegalModal('privacy')" class="hover:text-teal-400 transition-colors cursor-pointer py-1">Privacy Policy</button>
+            <span class="text-slate-600">&bull;</span>
+            <button type="button" onclick="openLegalModal('terms')" class="hover:text-teal-400 transition-colors cursor-pointer py-1">Terms of Service</button>
+          </div>
+        </div>
+      </footer>
+
+      <div id="tracker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-2xl bg-[#0c1220] border border-slate-700/80 p-5 sm:p-8 shadow-2xl max-h-[92dvh] overflow-y-auto">
+          <button onclick="closeTrackerModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-white cursor-pointer" aria-label="Close tracker">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Client Portal</span>
+          <h3 class="font-display text-2xl font-bold text-white mt-1">Track Request Status</h3>
+          <p class="text-slate-400 text-sm mt-1 mb-5">Enter your Reference ID and the email address used during submission.</p>
+
+          <form id="tracker-form" class="space-y-4">
+            <div>
+              <label for="track-ref" class="block text-xs font-medium text-slate-300 mb-1.5">Reference ID *</label>
+              <input id="track-ref" type="text" required placeholder="e.g. TG-2026-0001" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#070b14] border border-slate-700 text-white font-mono text-base sm:text-sm uppercase focus:outline-none focus:border-teal-400" />
+            </div>
+            <div>
+              <label for="track-email" class="block text-xs font-medium text-slate-300 mb-1.5">Email Address *</label>
+              <input id="track-email" type="email" required placeholder="name@company.com" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#070b14] border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-teal-400" />
+            </div>
+            <button type="submit" class="w-full min-h-[44px] py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-base sm:text-sm transition-all cursor-pointer">
+              Check Status
+            </button>
+          </form>
+
+          <div id="tracker-result" class="hidden mt-5 p-4 rounded-xl bg-[#070b14] border border-slate-800 text-sm"></div>
+        </div>
+      </div>
+
+      <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-xl rounded-2xl bg-[#0c1220] border border-slate-700/80 p-5 sm:p-8 shadow-2xl max-h-[90dvh] overflow-y-auto">
+          <button onclick="closeLegalModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-white cursor-pointer" aria-label="Close legal dialog">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <div id="legal-modal-content" class="space-y-4 text-sm text-slate-300 leading-relaxed"></div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderSharedChrome();
+
+  // Navbar scroll styling
+  const navbar = document.getElementById('navbar');
+  if (navbar) {
+    const onScroll = () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('bg-[#070b14]/92', 'backdrop-blur-xl', 'border-slate-800/80', 'shadow-lg');
+        navbar.classList.remove('border-transparent');
+      } else {
+        navbar.classList.remove('bg-[#070b14]/92', 'backdrop-blur-xl', 'border-slate-800/80', 'shadow-lg');
+        navbar.classList.add('border-transparent');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Mobile Menu Toggle
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  const toggleMobile = (forceClose = false) => {
+    if (!mobileMenu) return;
+    const hidden = mobileMenu.classList.contains('hidden');
+    if (forceClose || !hidden) {
+      mobileMenu.classList.add('hidden');
+      if (iconOpen) iconOpen.classList.remove('hidden');
+      if (iconClose) iconClose.classList.add('hidden');
+    } else {
+      mobileMenu.classList.remove('hidden');
+      if (iconOpen) iconOpen.classList.add('hidden');
+      if (iconClose) iconClose.classList.remove('hidden');
+    }
+  };
+
+  if (mobileBtn) mobileBtn.addEventListener('click', () => toggleMobile());
+  document.querySelectorAll('.mobile-nav-link').forEach((el) => {
+    el.addEventListener('click', () => toggleMobile(true));
+  });
+
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    reveals.forEach((el) => obs.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Modal tracker form
+  const trackerForm = document.getElementById('tracker-form');
+  if (trackerForm) {
+    trackerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const refVal = document.getElementById('track-ref').value.trim();
+      const emailVal = document.getElementById('track-email').value.trim();
+      await performStatusLookup(refVal, emailVal, 'tracker-result');
+    });
+  }
+
+  // Modal backdrop & Escape close handlers
+  [
+    ['tracker-modal', closeTrackerModal],
+    ['legal-modal', closeLegalModal],
+  ].forEach(([id, closeFn]) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) closeFn();
+      });
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeTrackerModal();
+      closeLegalModal();
+      if (typeof closeBlueprintModal === 'function') closeBlueprintModal();
+    }
+  });
+});
+
+async function performStatusLookup(refId, email, targetBoxId = 'tracker-result') {
+  const resultBox = document.getElementById(targetBoxId);
+  if (!resultBox) return;
+
+  resultBox.classList.remove('hidden');
+  resultBox.innerHTML = '<span class="text-slate-400">Checking request status...</span>';
+
+  try {
+    const params = new URLSearchParams({ ref: refId, email });
+    const res = await fetch(`/api/inquiry/status?${params.toString()}`);
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      resultBox.innerHTML = '';
+      const errP = document.createElement('p');
+      errP.className = 'text-rose-300';
+      errP.textContent = data.error || 'No matching request found.';
+      resultBox.appendChild(errP);
+      return;
+    }
+
+    const formattedDate = data.submitted_at
+      ? new Date(data.submitted_at).toLocaleString()
+      : 'Recently';
+
+    resultBox.innerHTML = '';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'space-y-2.5';
+
+    const header = document.createElement('div');
+    header.className = 'flex items-center justify-between gap-2 pb-2 border-b border-slate-800';
+    const refSpan = document.createElement('span');
+    refSpan.className = 'font-mono font-semibold text-teal-400';
+    refSpan.textContent = data.ref_id;
+    const statusBadge = document.createElement('span');
+    statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-500/15 text-teal-300 border border-teal-500/30';
+    statusBadge.textContent = data.status;
+    header.appendChild(refSpan);
+    header.appendChild(statusBadge);
+    wrapper.appendChild(header);
+
+    [
+      ['Client', data.name || '-'],
+      ['Type', data.request_type || 'Consultation'],
+      ['Service Area', data.focus || '-'],
+      ['Submitted', formattedDate],
+    ].forEach(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'flex justify-between gap-4 text-xs';
+      const l = document.createElement('span');
+      l.className = 'text-slate-400';
+      l.textContent = label;
+      const v = document.createElement('span');
+      v.className = 'text-slate-200 font-medium text-right';
+      v.textContent = value;
+      row.appendChild(l);
+      row.appendChild(v);
+      wrapper.appendChild(row);
+    });
+
+    resultBox.appendChild(wrapper);
+  } catch {
+    resultBox.innerHTML = '<p class="text-rose-300">Unable to reach server. Please try again later.</p>';
+  }
+}
+
+function openTrackerModal() {
+  const modal = document.getElementById('tracker-modal');
+  const resultBox = document.getElementById('tracker-result');
+  if (!modal) return;
+  if (resultBox) resultBox.classList.add('hidden');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeTrackerModal() {
+  const modal = document.getElementById('tracker-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function openLegalModal(type) {
+  const modal = document.getElementById('legal-modal');
+  const content = document.getElementById('legal-modal-content');
+  if (!modal || !content) return;
+
+  if (type === 'privacy') {
+    content.innerHTML = `
+      <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Legal</span>
+      <h3 class="font-display text-2xl font-bold text-white">Privacy Policy</h3>
+      <p>TraceGrid Solutions collects only the contact and project details you voluntarily submit through our consultation and support forms (such as your name, business email, phone number, company name, and project description).</p>
+      <p>We use this information solely to respond to your inquiry, provide requested engineering or support services, and allow you to track your request status using your Reference ID. We never sell, rent, or share your contact details with third-party marketers.</p>
+      <p>To request updates or deletion of your submitted inquiry data, contact <a href="mailto:rajugupta5054@gmail.com" class="text-teal-400 underline">rajugupta5054@gmail.com</a>.</p>
+    `;
+  } else {
+    content.innerHTML = `
+      <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Legal</span>
+      <h3 class="font-display text-2xl font-bold text-white">Terms of Service</h3>
+      <p>Information published on this website outlines the software engineering, web platform, and IT consulting capabilities offered by TraceGrid Solutions.</p>
+      <p>Submitting an inquiry or support request initiates a consultation discussion and does not constitute a binding contract until a formal Statement of Work (SOW) or service agreement is executed by both parties.</p>
+      <p>For questions regarding active service engagements or support SLAs, please contact <a href="mailto:rajugupta5054@gmail.com" class="text-teal-400 underline">rajugupta5054@gmail.com</a> or call <a href="tel:+918248389588" class="text-teal-400 underline">+91 82483 89588</a>.</p>
+    `;
+  }
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLegalModal() {
+  const modal = document.getElementById('legal-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
