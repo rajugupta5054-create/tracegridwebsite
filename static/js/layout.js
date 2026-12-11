@@ -32,7 +32,7 @@ function renderSharedChrome() {
 
     headerMount.className = 'min-h-[80px] lg:min-h-[96px]';
     headerMount.innerHTML = `
-      <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
+      <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-sky-200/70 bg-[#eef8fd]/85 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex items-center justify-between h-20 lg:h-24 gap-3">
             <a href="/" class="flex items-center group focus:outline-none shrink-0">

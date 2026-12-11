@@ -5,13 +5,13 @@
    Zero background grid lines. */
 
 :root {
-  --bg-canvas: #f8fafc;
+  --bg-canvas: #eaf6fc;
   --bg-surface: #ffffff;
   --brand-navy: #0b1f3a;
   --brand-aqua: #83d7ea;
   --brand-cerulean: #0284c7;
-  --brand-teal: #0d9488;
-  --border-subtle: #e2e8f0;
+  --brand-teal: #0ea5e9;
+  --border-subtle: #bae6fd;
   --text-main: #0b1f3a;
   --text-muted: #475569;
 }
@@ -35,11 +35,11 @@ body {
 }
 
 #navbar.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(234, 246, 252, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(131, 215, 234, 0.55);
-  box-shadow: 0 10px 30px -14px rgba(11, 31, 58, 0.1);
+  border-bottom-color: rgba(131, 215, 234, 0.75);
+  box-shadow: 0 10px 30px -14px rgba(2, 132, 199, 0.16);
 }
 
 #mobile-menu {
@@ -75,22 +75,22 @@ h1, h2, h3, h4, .font-display {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Luminous #83D7EA Editorial Hero Backdrop (Grid-Free) */
+/* Luminous #83D7EA Editorial Hero Backdrop (Grid-Free, Richer Blue) */
 .hero-canvas {
-  background: linear-gradient(180deg, #ffffff 0%, #f1fafd 58%, #f8fafc 100%);
+  background: linear-gradient(170deg, #d7effa 0%, #e6f5fc 55%, #eef8fd 100%);
 }
 
 .ambient-aqua {
   background:
-    radial-gradient(ellipse 55% 45% at 78% 22%, rgba(131, 215, 234, 0.42), transparent 68%),
-    radial-gradient(ellipse 45% 40% at 15% 18%, rgba(131, 215, 234, 0.22), transparent 65%);
+    radial-gradient(ellipse 58% 48% at 78% 20%, rgba(131, 215, 234, 0.58), transparent 68%),
+    radial-gradient(ellipse 48% 44% at 14% 18%, rgba(56, 189, 248, 0.24), transparent 65%);
 }
 
 /* Signature Surface Card */
 .exec-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 8px 28px -14px rgba(11, 31, 58, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #cae8f6;
+  box-shadow: 0 10px 30px -14px rgba(2, 132, 199, 0.12);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.25s ease,
               box-shadow 0.25s ease;
@@ -98,15 +98,15 @@ h1, h2, h3, h4, .font-display {
 
 @media (hover: hover) {
   .exec-card:hover {
-    border-color: #83d7ea;
-    box-shadow: 0 20px 42px -18px rgba(11, 31, 58, 0.14), 0 0 0 1px rgba(131, 215, 234, 0.45);
+    border-color: #38bdf8;
+    box-shadow: 0 20px 42px -18px rgba(2, 132, 199, 0.22), 0 0 0 1px rgba(131, 215, 234, 0.65);
     transform: translateY(-2px);
   }
 }
 
 /* Editorial Gradient Emphasis */
 .text-brand-gradient {
-  background: linear-gradient(95deg, #0b1f3a 0%, #0284c7 52%, #0d9488 100%);
+  background: linear-gradient(95deg, #0369a1 0%, #0284c7 48%, #0ea5e9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -114,15 +114,15 @@ h1, h2, h3, h4, .font-display {
 
 /* Signature #83D7EA Highlight Pill */
 .aqua-pill {
-  background: rgba(131, 215, 234, 0.26);
-  border: 1px solid rgba(131, 215, 234, 0.85);
+  background: rgba(131, 215, 234, 0.42);
+  border: 1px solid rgba(56, 189, 248, 0.55);
   color: #0b1f3a;
 }
 
 /* Delivery Stage Selector */
 .stage-btn {
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border: 1px solid #cae8f6;
+  background: #edf7fc;
   transition: all 0.2s ease;
 }
 
