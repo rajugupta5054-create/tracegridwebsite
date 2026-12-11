@@ -5,7 +5,7 @@
    Zero background grid lines. */
 
 :root {
-  --bg-canvas: #eaf6fc;
+  --bg-canvas: #daf1fb;
   --bg-surface: #ffffff;
   --brand-navy: #0b1f3a;
   --brand-aqua: #83d7ea;
@@ -26,7 +26,8 @@ html {
 }
 
 body {
-  background-color: var(--bg-canvas);
+  background: linear-gradient(180deg, #cdecf9 0%, #dcf2fc 50%, #e7f6fd 100%);
+  background-attachment: fixed;
   color: var(--text-main);
   overflow-x: hidden;
   max-width: 100%;
@@ -35,11 +36,11 @@ body {
 }
 
 #navbar.is-scrolled {
-  background-color: rgba(234, 246, 252, 0.94);
+  background-color: rgba(210, 238, 250, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(131, 215, 234, 0.75);
-  box-shadow: 0 10px 30px -14px rgba(2, 132, 199, 0.16);
+  border-bottom-color: rgba(2, 132, 199, 0.14);
+  box-shadow: 0 8px 24px -12px rgba(11, 31, 58, 0.12);
 }
 
 #mobile-menu {
@@ -75,15 +76,13 @@ h1, h2, h3, h4, .font-display {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Luminous #83D7EA Editorial Hero Backdrop (Grid-Free, Richer Blue) */
+/* Seamless Unified Sky-Blue Surface (No split bands, no grid lines) */
 .hero-canvas {
-  background: linear-gradient(170deg, #d7effa 0%, #e6f5fc 55%, #eef8fd 100%);
+  background: transparent;
 }
 
 .ambient-aqua {
-  background:
-    radial-gradient(ellipse 58% 48% at 78% 20%, rgba(131, 215, 234, 0.58), transparent 68%),
-    radial-gradient(ellipse 48% 44% at 14% 18%, rgba(56, 189, 248, 0.24), transparent 65%);
+  display: none;
 }
 
 /* Signature Surface Card */

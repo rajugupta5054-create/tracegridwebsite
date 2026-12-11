@@ -32,17 +32,18 @@
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
 
-<body data-page="about" class="bg-[#eaf6fc] text-[#0b1f3a] antialiased selection:bg-[#83d7ea]/45 selection:text-[#0b1f3a]">
+<body data-page="about" class="text-[#0b1f3a] antialiased selection:bg-[#83d7ea]/45 selection:text-[#0b1f3a]">
 
   <div id="site-header"></div>
 
   <main>
     <!-- PAGE HEADER -->
-    <section class="relative pt-24 pb-10 sm:pt-28 sm:pb-12 hero-canvas border-b border-slate-200 overflow-hidden">
+    <section class="relative pt-24 pb-10 sm:pt-28 sm:pb-12 hero-canvas overflow-hidden">
       <div class="absolute inset-0 ambient-aqua pointer-events-none"></div>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-xs font-mono text-slate-500 mb-3">
-          <a href="/" class="hover:text-[#0b1f3a]">Home</a> <span class="mx-1.5">/</span> <span class="text-[#0284c7] font-semibold">About &amp; FAQ</span>
+          <a href="/" class="hover:text-[#0b1f3a]">Home</a> <span class="mx-1.5">/</span> <span
+            class="text-[#0284c7] font-semibold">About &amp; FAQ</span>
         </div>
         <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0b1f3a]">
           Engineering Rigor &amp; <span class="text-brand-gradient">Long-Term Trust</span>
@@ -55,11 +56,12 @@
     </section>
 
     <!-- ABOUT SECTION -->
-    <section class="py-16 sm:py-20 bg-[#eaf6fc]">
+    <section class="py-12 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div class="lg:col-span-6 space-y-6 reveal">
-            <span class="text-xs font-semibold uppercase tracking-widest text-[#0284c7]">About TraceGrid Solutions</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#0284c7]">About TraceGrid
+              Solutions</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0b1f3a] leading-tight">
               Built on Accountability and Clear Engineering
             </h2>
@@ -72,8 +74,10 @@
               be transparent, secure, maintainable, and measurably valuable to your business.
             </p>
 
-            <div class="flex flex-col sm:inline-flex sm:flex-row items-start sm:items-center gap-3 sm:gap-4 px-4 py-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-mono text-slate-600 w-full sm:w-auto max-w-full">
-              <img src="/assets/msme-logo.svg" alt="MSME - Ministry of Micro, Small & Medium Enterprises" class="h-11 sm:h-12 w-auto rounded-lg shrink-0" />
+            <div
+              class="flex flex-col sm:inline-flex sm:flex-row items-start sm:items-center gap-3 sm:gap-4 px-4 py-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-mono text-slate-600 w-full sm:w-auto max-w-full">
+              <img src="/assets/msme-logo.svg" alt="MSME - Ministry of Micro, Small & Medium Enterprises"
+                class="h-11 sm:h-12 w-auto rounded-lg shrink-0" />
               <div class="space-y-0.5 min-w-0 break-words">
                 <div class="text-[#0284c7] font-semibold">MSME REGISTERED ENTERPRISE</div>
                 <div>Udyam Reg: <strong class="text-[#0b1f3a]">UDYAM-TN-28-0238013</strong> &bull; Est. 2026</div>
@@ -121,7 +125,7 @@
     </section>
 
     <!-- CUSTOMER FAQ SECTION -->
-    <section id="faq" class="py-16 sm:py-20 border-t border-sky-200/70 bg-[#f2faff]">
+    <section id="faq" class="py-16 sm:py-20">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12 reveal">
           <span class="text-xs font-semibold uppercase tracking-widest text-[#0284c7]">Client Information</span>
@@ -135,9 +139,13 @@
 
         <div class="space-y-3 reveal" id="faq-list">
           <div class="exec-card rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="true">
-              <span class="font-display font-semibold text-[#0b1f3a] text-sm sm:text-base">How do we get started with a new project or website?</span>
-              <svg class="faq-icon w-5 h-5 text-[#0284c7] shrink-0 transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button type="button"
+              class="faq-toggle w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
+              aria-expanded="true">
+              <span class="font-display font-semibold text-[#0b1f3a] text-sm sm:text-base">How do we get started with a
+                new project or website?</span>
+              <svg class="faq-icon w-5 h-5 text-[#0284c7] shrink-0 transition-transform rotate-180" fill="none"
+                stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
@@ -149,9 +157,13 @@
           </div>
 
           <div class="exec-card rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
-              <span class="font-display font-semibold text-[#0b1f3a] text-sm sm:text-base">Do we own 100% of the source code and intellectual property?</span>
-              <svg class="faq-icon w-5 h-5 text-[#0284c7] shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button type="button"
+              class="faq-toggle w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
+              aria-expanded="false">
+              <span class="font-display font-semibold text-[#0b1f3a] text-sm sm:text-base">Do we own 100% of the source
+                code and intellectual property?</span>
+              <svg class="faq-icon w-5 h-5 text-[#0284c7] shrink-0 transition-transform" fill="none"
+                stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
@@ -162,9 +174,13 @@
           </div>
 
           <div class="exec-card rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
-              <span class="font-display font-semibold text-[#0b1f3a] text-sm sm:text-base">Can you maintain or fix an existing software system we already have?</span>
-              <svg class="faq-icon w-5 h-5 text-[#0284c7] shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button type="button"
+              class="faq-toggle w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
+              aria-expanded="false">
+              <span class="font-display font-semibold text-[#0b1f3a] text-sm sm:text-base">Can you maintain or fix an
+                existing software system we already have?</span>
+              <svg class="faq-icon w-5 h-5 text-[#0284c7] shrink-0 transition-transform" fill="none"
+                stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
@@ -175,22 +191,30 @@
           </div>
 
           <div class="exec-card rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
-              <span class="font-display font-semibold text-[#0b1f3a] text-sm sm:text-base">How can existing clients track their support or consultation requests?</span>
-              <svg class="faq-icon w-5 h-5 text-[#0284c7] shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button type="button"
+              class="faq-toggle w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
+              aria-expanded="false">
+              <span class="font-display font-semibold text-[#0b1f3a] text-sm sm:text-base">How can existing clients
+                track their support or consultation requests?</span>
+              <svg class="faq-icon w-5 h-5 text-[#0284c7] shrink-0 transition-transform" fill="none"
+                stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
             <div class="faq-body hidden px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-relaxed">
-              Every submitted consultation or support request generates a unique Reference ID (for example, <span class="font-mono text-[#0284c7] font-semibold">TG-2026-0001</span>). You can click <strong>Track Request</strong> in the top menu or visit the Contact portal anytime to check your live status.
+              Every submitted consultation or support request generates a unique Reference ID (for example, <span
+                class="font-mono text-[#0284c7] font-semibold">TG-2026-0001</span>). You can click <strong>Track
+                Request</strong> in the top menu or visit the Contact portal anytime to check your live status.
             </div>
           </div>
         </div>
 
         <!-- Bottom Page Nav -->
         <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <a href="/solutions" class="text-sm font-medium text-slate-600 hover:text-[#0b1f3a] transition-colors">&larr; Back to Solutions</a>
-          <a href="/contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white text-sm font-semibold transition-all shadow-md">
+          <a href="/solutions" class="text-sm font-medium text-slate-600 hover:text-[#0b1f3a] transition-colors">&larr;
+            Back to Solutions</a>
+          <a href="/contact"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white text-sm font-semibold transition-all shadow-md">
             <span>Next: Contact &amp; Client Portal</span>
             <span class="text-[#83d7ea]">&rarr;</span>
           </a>
