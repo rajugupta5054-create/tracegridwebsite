@@ -51,7 +51,7 @@ function renderSharedChrome() {
                 <span>Track Request</span>
               </button>
               <a href="/contact" class="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-lg bg-[#0b1f3a] hover:bg-[#123058] text-white font-semibold text-sm transition-all shadow-md shadow-[#0b1f3a]/15">
-                <span>Start a Project</span>
+                <span>Contact Us</span>
                 <svg class="w-4 h-4 text-[#83d7ea]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
@@ -72,7 +72,7 @@ function renderSharedChrome() {
         <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-200 px-4 py-4 space-y-1.5 shadow-xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
           ${mobileLinks}
           <button type="button" onclick="closeMobileMenu(); openTrackerModal();" class="w-full text-left px-3.5 py-3 rounded-lg text-base font-medium text-sky-700 hover:bg-slate-100 cursor-pointer">Track Request Status</button>
-          <a href="/contact" class="mobile-nav-link block px-3.5 py-3 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white font-semibold text-base text-center mt-2">Start a Project</a>
+          <a href="/contact" class="mobile-nav-link block px-3.5 py-3 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white font-semibold text-base text-center mt-2">Contact Us</a>
         </div>
       </header>
     `;
