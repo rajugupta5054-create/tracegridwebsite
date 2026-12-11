@@ -55,17 +55,17 @@ function openBlueprint(index) {
   if (!bp || !modal || !content) return;
 
   content.innerHTML = `
-    <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">${bp.tag}</span>
-    <h3 class="font-display text-2xl font-bold text-white">${bp.title}</h3>
-    <p class="text-slate-300 text-sm leading-relaxed">${bp.overview}</p>
+    <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">${bp.tag}</span>
+    <h3 class="font-display text-2xl font-bold text-[#0b1f3a]">${bp.title}</h3>
+    <p class="text-slate-600 text-sm leading-relaxed">${bp.overview}</p>
 
     <div class="space-y-3 pt-2">
       ${bp.layers
         .map(
           (layer) => `
-        <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800">
-          <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">${layer.name}</div>
-          <p class="text-slate-300 text-sm">${layer.detail}</p>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-sky-700 mb-1">${layer.name}</div>
+          <p class="text-slate-600 text-sm">${layer.detail}</p>
         </div>
       `
         )
@@ -73,17 +73,17 @@ function openBlueprint(index) {
     </div>
 
     <div class="pt-2">
-      <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Technology Stack</div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Technology Stack</div>
       <div class="flex flex-wrap gap-2">
         ${bp.stack
-          .map((t) => `<span class="text-xs px-2.5 py-1 rounded-md bg-slate-900 text-teal-300 border border-slate-800">${t}</span>`)
+          .map((t) => `<span class="text-xs px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200">${t}</span>`)
           .join('')}
       </div>
     </div>
 
-    <div class="pt-4 border-t border-slate-800 flex flex-wrap justify-end gap-3">
-      <button onclick="closeBlueprintModal()" class="min-h-[44px] px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm cursor-pointer">Close</button>
-      <a href="/contact" class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-semibold">Discuss This Solution</a>
+    <div class="pt-4 border-t border-slate-200 flex flex-wrap justify-end gap-3">
+      <button onclick="closeBlueprintModal()" class="min-h-[44px] px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium cursor-pointer">Close</button>
+      <a href="/contact" class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Discuss This Solution</a>
     </div>
   `;
 

@@ -34,7 +34,7 @@ PAGE_ROUTES = {
     "/contact": "pages/contact.html",
     "/contact.html": "pages/contact.html",
     "/pages/contact.html": "pages/contact.html",
-    "/favicon.ico": "assets/tracegrid-logo.png",
+    "/favicon.ico": "assets/tracegrid-logo-light.png",
 }
 
 ALLOWED_ASSET_DIRS = ("assets", "static")

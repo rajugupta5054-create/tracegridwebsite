@@ -1,16 +1,16 @@
-/* TraceGrid Solutions — Executive Corporate Design System */
+/* TraceGrid Solutions — Clean Light Executive Design System (Navy & Teal) */
 
 :root {
-  --bg-canvas: #070b14;
-  --bg-surface: #0c1220;
-  --bg-elevated: rgba(15, 23, 42, 0.78);
-  --border-hairline: rgba(148, 163, 184, 0.14);
-  --border-hover: rgba(20, 184, 166, 0.45);
-  --brand-teal: #14b8a6;
-  --brand-cyan: #2dd4bf;
-  --brand-sky: #38bdf8;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --border-hairline: #e2e8f0;
+  --border-hover: rgba(13, 148, 136, 0.45);
+  --brand-navy: #0b1f3a;
+  --brand-teal: #0d9488;
+  --brand-sky: #0284c7;
+  --text-main: #0b1f3a;
+  --text-muted: #475569;
 }
 
 html {
@@ -24,6 +24,7 @@ html {
 
 body {
   background-color: var(--bg-canvas);
+  color: var(--text-main);
   overflow-x: hidden;
   max-width: 100%;
   -webkit-font-smoothing: antialiased;
@@ -31,15 +32,15 @@ body {
 }
 
 #navbar.is-scrolled {
-  background-color: rgba(7, 11, 20, 0.95);
+  background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: rgba(30, 41, 59, 0.85);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+  border-bottom-color: #e2e8f0;
+  box-shadow: 0 8px 28px -12px rgba(11, 31, 58, 0.12);
 }
 
 #mobile-menu {
-  background-color: rgba(12, 18, 32, 0.97);
+  background-color: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -75,23 +76,24 @@ h1, h2, h3, h4, .font-display {
 .corp-grid {
   background-size: 64px 64px;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 31, 58, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 58, 0.045) 1px, transparent 1px);
 }
 
-/* Refined Atmospheric Glow matching TraceGrid Navy-to-Teal Brand */
+/* Refined Atmospheric Glow matching TraceGrid Navy & Teal */
 .ambient-brand {
   background:
-    radial-gradient(ellipse 70% 50% at 18% 8%, rgba(20, 184, 166, 0.11), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 85% 18%, rgba(56, 189, 248, 0.08), transparent 60%);
+    radial-gradient(ellipse 70% 50% at 15% 8%, rgba(13, 148, 136, 0.09), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 18%, rgba(2, 132, 199, 0.07), transparent 60%);
 }
 
 /* Executive Surface Card */
 .corp-card {
   background: var(--bg-elevated);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-hairline);
+  box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.07);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.25s ease,
               box-shadow 0.25s ease;
@@ -100,14 +102,14 @@ h1, h2, h3, h4, .font-display {
 @media (hover: hover) {
   .corp-card:hover {
     border-color: var(--border-hover);
-    box-shadow: 0 20px 44px -20px rgba(20, 184, 166, 0.18);
+    box-shadow: 0 20px 44px -18px rgba(13, 148, 136, 0.16);
     transform: translateY(-2px);
   }
 }
 
 /* Brand Gradient Accent */
 .text-brand-gradient {
-  background: linear-gradient(95deg, #2dd4bf 0%, #38bdf8 100%);
+  background: linear-gradient(95deg, #0d9488 0%, #0284c7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -115,26 +117,33 @@ h1, h2, h3, h4, .font-display {
 
 /* Delivery Stage Selector */
 .stage-btn {
-  border: 1px solid var(--border-hairline);
-  background: rgba(12, 18, 32, 0.8);
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
   transition: all 0.2s ease;
 }
 
 .stage-btn:hover {
-  border-color: rgba(45, 212, 191, 0.38);
+  border-color: rgba(13, 148, 136, 0.45);
+  background: #ffffff;
 }
 
 .stage-btn.active {
-  border-color: rgba(20, 184, 166, 0.7);
-  background: rgba(20, 184, 166, 0.12);
-  box-shadow: 0 0 20px -8px rgba(20, 184, 166, 0.4);
+  border-color: #0d9488;
+  background: rgba(13, 148, 136, 0.08);
+  box-shadow: 0 4px 14px -4px rgba(13, 148, 136, 0.2);
 }
 
 /* Engagement Model Tabs */
+.model-tab {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
 .model-tab.active {
-  background: #14b8a6;
-  color: #041014;
-  border-color: #14b8a6;
+  background: #0d9488;
+  color: #ffffff;
+  border-color: #0d9488;
   font-weight: 600;
 }
 
@@ -155,12 +164,12 @@ h1, h2, h3, h4, .font-display {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070b14;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #94a3b8;
 }
