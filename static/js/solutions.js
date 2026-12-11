@@ -63,7 +63,7 @@ function openBlueprint(index) {
       ${bp.layers
         .map(
           (layer) => `
-        <div class="p-4 rounded-xl bg-sky-50/50 border border-sky-100">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
           <div class="text-xs font-semibold uppercase tracking-wider text-sky-700 mb-1">${layer.name}</div>
           <p class="text-slate-600 text-sm">${layer.detail}</p>
         </div>
@@ -76,14 +76,14 @@ function openBlueprint(index) {
       <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Technology Stack</div>
       <div class="flex flex-wrap gap-2">
         ${bp.stack
-          .map((t) => `<span class="text-xs px-2.5 py-1 rounded-md bg-sky-50 text-sky-800 border border-sky-200">${t}</span>`)
+          .map((t) => `<span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">${t}</span>`)
           .join('')}
       </div>
     </div>
 
-    <div class="pt-4 border-t border-sky-100 flex flex-wrap justify-end gap-3">
+    <div class="pt-4 border-t border-slate-200 flex flex-wrap justify-end gap-3">
       <button onclick="closeBlueprintModal()" class="min-h-[44px] px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium cursor-pointer">Close</button>
-      <a href="/contact" class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold">Discuss This Solution</a>
+      <a href="/contact" class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-[#0b1f3a] hover:bg-[#102d54] text-white text-sm font-semibold">Discuss This Solution</a>
     </div>
   `;
 

@@ -50,11 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="text-xs font-semibold uppercase tracking-wider text-sky-700">${s.code}</div>
       <h3 class="font-display text-lg font-bold text-[#0b1f3a]">${s.title}</h3>
       <p class="text-sm text-slate-600 leading-relaxed">${s.summary}</p>
-      <div class="pt-3 border-t border-sky-100">
+      <div class="pt-3 border-t border-slate-200">
         <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 mb-2">Key Deliverables</div>
         <div class="flex flex-wrap gap-2">
           ${s.deliverables
-            .map((d) => `<span class="text-xs px-2.5 py-1 rounded-md bg-white text-slate-700 border border-sky-100">${d}</span>`)
+            .map((d) => `<span class="text-xs px-2.5 py-1 rounded-md bg-white text-[#0b1f3a] border border-slate-200 font-medium">${d}</span>`)
             .join('')}
         </div>
       </div>

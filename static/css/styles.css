@@ -1,16 +1,16 @@
-/* TraceGrid Solutions — Clean Sky Blue & Navy Design System (No Grid Lines) */
+/* TraceGrid Solutions — Custom #83D7EA Aqua Sky Blue Design System (No Grid Lines) */
 
 :root {
-  --bg-canvas: #f0f9ff;
+  --bg-canvas: #83d7ea;
   --bg-surface: #ffffff;
-  --bg-elevated: rgba(255, 255, 255, 0.95);
-  --border-hairline: #bae6fd;
-  --border-hover: rgba(2, 132, 199, 0.45);
+  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --border-hairline: rgba(11, 31, 58, 0.12);
+  --border-hover: rgba(11, 31, 58, 0.35);
   --brand-navy: #0b1f3a;
-  --brand-sky: #0284c7;
-  --brand-sky-bright: #0ea5e9;
+  --brand-sky: #83d7ea;
+  --brand-sky-deep: #0369a1;
   --text-main: #0b1f3a;
-  --text-muted: #475569;
+  --text-muted: #334155;
 }
 
 html {
@@ -32,11 +32,11 @@ body {
 }
 
 #navbar.is-scrolled {
-  background-color: rgba(240, 249, 255, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: #bae6fd;
-  box-shadow: 0 8px 28px -12px rgba(2, 132, 199, 0.14);
+  background-color: rgba(131, 215, 234, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: rgba(11, 31, 58, 0.12);
+  box-shadow: 0 8px 26px -10px rgba(11, 31, 58, 0.18);
 }
 
 #mobile-menu {
@@ -72,25 +72,25 @@ h1, h2, h3, h4, .font-display {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Clean Sky Blue Gradient Surface (Grid Lines Removed) */
+/* Smooth #83D7EA Hero Surface (No Grid Lines) */
 .corp-grid {
-  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 65%, #f8fafc 100%);
+  background: linear-gradient(160deg, #6cc9df 0%, #83d7ea 52%, #a2e2f1 100%);
 }
 
-/* Soft Sky Blue Ambient Glow */
+/* Soft Luminous Accent Wash */
 .ambient-brand {
   background:
-    radial-gradient(ellipse 70% 50% at 15% 8%, rgba(14, 165, 233, 0.14), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 85% 18%, rgba(56, 189, 248, 0.14), transparent 60%);
+    radial-gradient(ellipse 65% 50% at 15% 12%, rgba(255, 255, 255, 0.35), transparent 62%),
+    radial-gradient(ellipse 55% 48% at 86% 22%, rgba(13, 148, 136, 0.14), transparent 62%);
 }
 
-/* Executive Surface Card */
+/* Crisp White Elevated Card on #83D7EA Canvas */
 .corp-card {
   background: var(--bg-elevated);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid #e0f2fe;
-  box-shadow: 0 10px 30px -15px rgba(2, 132, 199, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 16px 36px -14px rgba(11, 31, 58, 0.15);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.25s ease,
               box-shadow 0.25s ease;
@@ -99,14 +99,14 @@ h1, h2, h3, h4, .font-display {
 @media (hover: hover) {
   .corp-card:hover {
     border-color: var(--border-hover);
-    box-shadow: 0 20px 44px -18px rgba(2, 132, 199, 0.2);
+    box-shadow: 0 22px 46px -16px rgba(11, 31, 58, 0.24);
     transform: translateY(-2px);
   }
 }
 
 /* Brand Gradient Accent */
 .text-brand-gradient {
-  background: linear-gradient(95deg, #0284c7 0%, #0ea5e9 100%);
+  background: linear-gradient(95deg, #0369a1 0%, #0d9488 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -114,33 +114,33 @@ h1, h2, h3, h4, .font-display {
 
 /* Delivery Stage Selector */
 .stage-btn {
-  border: 1px solid #bae6fd;
-  background: #f0f9ff;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
   transition: all 0.2s ease;
 }
 
 .stage-btn:hover {
-  border-color: #0284c7;
+  border-color: #0369a1;
   background: #ffffff;
 }
 
 .stage-btn.active {
-  border-color: #0284c7;
-  background: rgba(2, 132, 199, 0.12);
-  box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.25);
+  border-color: #0b1f3a;
+  background: #83d7ea;
+  box-shadow: 0 4px 12px -4px rgba(11, 31, 58, 0.25);
 }
 
 /* Engagement Model Tabs */
 .model-tab {
-  background: #ffffff;
-  border-color: #bae6fd;
-  color: #334155;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(11, 31, 58, 0.15);
+  color: #0b1f3a;
 }
 
 .model-tab.active {
-  background: #0284c7;
+  background: #0b1f3a;
   color: #ffffff;
-  border-color: #0284c7;
+  border-color: #0b1f3a;
   font-weight: 600;
 }
 
@@ -161,12 +161,12 @@ h1, h2, h3, h4, .font-display {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #e0f2fe;
+  background: #6bc8dd;
 }
 ::-webkit-scrollbar-thumb {
-  background: #7dd3fc;
+  background: #0b1f3a;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #0369a1;
 }
