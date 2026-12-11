@@ -47,17 +47,17 @@ document.addEventListener('DOMContentLoaded', () => {
     card.innerHTML = `
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-3 max-w-xl">
-          <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-[#83d7ea]/45 text-[#0b1f3a] border border-[#0b1f3a]/15">${m.badge}</span>
+          <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full aqua-pill">${m.badge}</span>
           <h3 class="font-display text-2xl font-bold text-[#0b1f3a]">${m.title}</h3>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${m.description}</p>
         </div>
-        <div class="md:w-80 shrink-0 p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Key Inclusions</div>
+        <div class="md:w-80 shrink-0 p-5 rounded-xl bg-[#0b1f3a] text-white space-y-3 shadow-lg">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#83d7ea]">Key Inclusions</div>
           ${m.highlights
             .map(
               (h) => `
-            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-              <span class="text-sky-700 font-bold mt-0.5">&#10003;</span>
+            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-100">
+              <span class="text-[#83d7ea] font-bold mt-0.5">&#10003;</span>
               <span>${h}</span>
             </div>
           `

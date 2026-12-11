@@ -27,100 +27,105 @@
   </script>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
-<body data-page="solutions" class="bg-[#83d7ea] text-[#0b1f3a] antialiased selection:bg-[#0b1f3a]/15 selection:text-[#0b1f3a]">
+<body data-page="solutions" class="bg-slate-50 text-[#0b1f3a] antialiased selection:bg-[#83d7ea]/45 selection:text-[#0b1f3a]">
 
   <div id="site-header"></div>
 
   <main>
     <!-- PAGE HEADER -->
-    <section class="pt-24 pb-10 sm:pt-28 sm:pb-12 corp-grid border-b border-[#0b1f3a]/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-xs font-mono text-[#0b1f3a]/70 mb-3">
-          <a href="/" class="hover:text-[#0b1f3a] underline-offset-2 hover:underline">Home</a> <span class="mx-1.5">/</span> <span class="text-[#0b1f3a] font-bold">Solutions</span>
+    <section class="relative pt-24 pb-10 sm:pt-28 sm:pb-12 hero-canvas border-b border-slate-200 overflow-hidden">
+      <div class="absolute inset-0 ambient-aqua pointer-events-none"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-xs font-mono text-slate-500 mb-3">
+          <a href="/" class="hover:text-[#0b1f3a]">Home</a> <span class="mx-1.5">/</span> <span class="text-[#0284c7] font-semibold">Solutions</span>
         </div>
         <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0b1f3a]">
           Production Systems We <span class="text-brand-gradient">Architect</span>
         </h1>
-        <p class="text-[#0b1f3a]/85 mt-3 text-base sm:text-lg max-w-2xl font-medium">
+        <p class="text-slate-600 mt-3 text-base sm:text-lg max-w-2xl">
           Explore our foundational system architectures, each tailored to your organization's security, compliance, and workflow requirements.
         </p>
       </div>
     </section>
 
     <!-- SOLUTION ARCHITECTURES -->
-    <section class="py-16 sm:py-20 bg-[#83d7ea]">
+    <section class="py-16 sm:py-20 bg-slate-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-3 gap-6">
           <!-- Solution 1 -->
-          <div class="corp-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
+          <div class="exec-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal border-t-4 border-t-[#83d7ea]">
             <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">Enterprise Operations</span>
-              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mt-2 mb-3">
+              <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider aqua-pill">Enterprise Operations</span>
+              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mt-3 mb-3">
                 Operations &amp; Billing Management Suite
               </h2>
-              <p class="text-slate-600 text-sm leading-relaxed mb-6">
+              <p class="text-slate-600 text-sm leading-relaxed mb-5">
                 Centralize order tracking, invoicing, inventory control, and executive reporting into a single role-based web platform—eliminating fragmented spreadsheets.
               </p>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">React / Next.js</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">Python / Node.js</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">PostgreSQL</span>
+
+              <!-- Mini 3-Layer Stack Preview -->
+              <div class="space-y-1.5 mb-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">UI</span><span class="font-semibold text-[#0b1f3a]">React / Next.js Workspace</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">API</span><span class="font-semibold text-[#0b1f3a]">Python / Node.js Services</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">DATA</span><span class="font-semibold text-[#0b1f3a]">PostgreSQL + Snapshots</span></div>
               </div>
             </div>
-            <button onclick="openBlueprint(0)" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-[#0b1f3a] hover:text-white border border-slate-200 hover:border-[#0b1f3a] text-[#0b1f3a] font-semibold text-sm transition-all cursor-pointer">
+            <button onclick="openBlueprint(0)" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white font-semibold text-sm transition-all cursor-pointer">
               View Architecture Details &rarr;
             </button>
           </div>
 
           <!-- Solution 2 -->
-          <div class="corp-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
+          <div class="exec-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal border-t-4 border-t-[#0284c7]">
             <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">Digital Products</span>
-              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mt-2 mb-3">
+              <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider aqua-pill">Digital Products</span>
+              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mt-3 mb-3">
                 Customer Portal &amp; SaaS Platform
               </h2>
-              <p class="text-slate-600 text-sm leading-relaxed mb-6">
+              <p class="text-slate-600 text-sm leading-relaxed mb-5">
                 Launch secure, multi-tenant web applications with role-based access, payment gateway integration, real-time notifications, and responsive mobile UX.
               </p>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">TypeScript</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">Tailwind CSS</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">REST &amp; Webhooks</span>
+
+              <div class="space-y-1.5 mb-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">UI</span><span class="font-semibold text-[#0b1f3a]">TypeScript + Tailwind UX</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">AUTH</span><span class="font-semibold text-[#0b1f3a]">RBAC + Payment Webhooks</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">HOST</span><span class="font-semibold text-[#0b1f3a]">SSL Cloud Infrastructure</span></div>
               </div>
             </div>
-            <button onclick="openBlueprint(1)" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-[#0b1f3a] hover:text-white border border-slate-200 hover:border-[#0b1f3a] text-[#0b1f3a] font-semibold text-sm transition-all cursor-pointer">
+            <button onclick="openBlueprint(1)" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white font-semibold text-sm transition-all cursor-pointer">
               View Architecture Details &rarr;
             </button>
           </div>
 
           <!-- Solution 3 -->
-          <div class="corp-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
+          <div class="exec-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal border-t-4 border-t-[#83d7ea]">
             <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">Modernization</span>
-              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mt-2 mb-3">
+              <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider aqua-pill">Modernization</span>
+              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mt-3 mb-3">
                 Legacy Stabilization &amp; Maintenance
               </h2>
-              <p class="text-slate-600 text-sm leading-relaxed mb-6">
+              <p class="text-slate-600 text-sm leading-relaxed mb-5">
                 Take over and stabilize existing applications—resolving critical defects, optimizing slow database queries, and establishing automated backup pipelines.
               </p>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">System Audit</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">Database Tuning</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">CI/CD &amp; SLAs</span>
+
+              <div class="space-y-1.5 mb-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">AUDIT</span><span class="font-semibold text-[#0b1f3a]">Code &amp; Security Review</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">TUNE</span><span class="font-semibold text-[#0b1f3a]">SQL Indexing &amp; Patching</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">SLA</span><span class="font-semibold text-[#0b1f3a]">CI/CD &amp; Managed Backups</span></div>
               </div>
             </div>
-            <button onclick="openBlueprint(2)" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-[#0b1f3a] hover:text-white border border-slate-200 hover:border-[#0b1f3a] text-[#0b1f3a] font-semibold text-sm transition-all cursor-pointer">
+            <button onclick="openBlueprint(2)" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white font-semibold text-sm transition-all cursor-pointer">
               View Architecture Details &rarr;
             </button>
           </div>
         </div>
 
         <!-- Bottom Page Nav -->
-        <div class="mt-12 pt-8 border-t border-[#0b1f3a]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <a href="/services" class="text-sm font-semibold text-[#0b1f3a]/80 hover:text-[#0b1f3a] transition-colors">&larr; Back to Services</a>
-          <a href="/about" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0b1f3a] hover:bg-[#102d54] text-white text-sm font-semibold transition-all shadow-md">
+        <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <a href="/services" class="text-sm font-medium text-slate-600 hover:text-[#0b1f3a] transition-colors">&larr; Back to Services</a>
+          <a href="/about" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white text-sm font-semibold transition-all shadow-md">
             <span>Next: About Us &amp; FAQ</span>
-            <span>&rarr;</span>
+            <span class="text-[#83d7ea]">&rarr;</span>
           </a>
         </div>
       </div>
@@ -130,7 +135,7 @@
   <div id="site-footer"></div>
 
   <!-- SOLUTION ARCHITECTURE MODAL -->
-  <div id="blueprint-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#0b1f3a]/55 backdrop-blur-sm">
+  <div id="blueprint-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#0b1f3a]/60 backdrop-blur-sm">
     <div class="relative w-full max-w-2xl rounded-2xl bg-white border border-slate-200 p-5 sm:p-8 shadow-2xl max-h-[92dvh] overflow-y-auto">
       <button onclick="closeBlueprintModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-[#0b1f3a] cursor-pointer" aria-label="Close modal">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

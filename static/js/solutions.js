@@ -55,7 +55,7 @@ function openBlueprint(index) {
   if (!bp || !modal || !content) return;
 
   content.innerHTML = `
-    <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">${bp.tag}</span>
+    <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider aqua-pill">${bp.tag}</span>
     <h3 class="font-display text-2xl font-bold text-[#0b1f3a]">${bp.title}</h3>
     <p class="text-slate-600 text-sm leading-relaxed">${bp.overview}</p>
 
@@ -63,8 +63,8 @@ function openBlueprint(index) {
       ${bp.layers
         .map(
           (layer) => `
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-xs font-semibold uppercase tracking-wider text-sky-700 mb-1">${layer.name}</div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-[#83d7ea]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#0284c7] mb-1">${layer.name}</div>
           <p class="text-slate-600 text-sm">${layer.detail}</p>
         </div>
       `
@@ -76,14 +76,14 @@ function openBlueprint(index) {
       <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Technology Stack</div>
       <div class="flex flex-wrap gap-2">
         ${bp.stack
-          .map((t) => `<span class="text-xs px-2.5 py-1 rounded-md bg-[#83d7ea]/35 text-[#0b1f3a] border border-[#0b1f3a]/15 font-medium">${t}</span>`)
+          .map((t) => `<span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-[#0b1f3a] border border-slate-200 font-medium">${t}</span>`)
           .join('')}
       </div>
     </div>
 
     <div class="pt-4 border-t border-slate-200 flex flex-wrap justify-end gap-3">
       <button onclick="closeBlueprintModal()" class="min-h-[44px] px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium cursor-pointer">Close</button>
-      <a href="/contact" class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-[#0b1f3a] hover:bg-[#102d54] text-white text-sm font-semibold">Discuss This Solution</a>
+      <a href="/contact" class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-[#0b1f3a] hover:bg-[#123058] text-white text-sm font-semibold">Discuss This Solution</a>
     </div>
   `;
 
