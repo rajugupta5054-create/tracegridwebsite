@@ -24,6 +24,25 @@ body {
   background-color: var(--bg-canvas);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 6.5rem;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 h1, h2, h3, h4, .font-display {
@@ -61,10 +80,12 @@ h1, h2, h3, h4, .font-display {
               box-shadow 0.25s ease;
 }
 
-.corp-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 20px 44px -20px rgba(20, 184, 166, 0.18);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .corp-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 20px 44px -20px rgba(20, 184, 166, 0.18);
+    transform: translateY(-2px);
+  }
 }
 
 /* Brand Gradient Accent */

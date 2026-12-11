@@ -20,7 +20,7 @@ import threading
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 CONSULTATIONS_FILE = DATA_DIR / "consultations.json"
-DEFAULT_HOST = os.environ.get("HOST", "127.0.0.1")
+DEFAULT_HOST = os.environ.get("HOST", "0.0.0.0" if os.environ.get("RENDER") else "127.0.0.1")
 DEFAULT_PORT = int(os.environ.get("PORT", 8080))
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "").strip()
 MAX_BODY_BYTES = 32_768
@@ -204,9 +204,9 @@ class TraceGridHandler(SimpleHTTPRequestHandler):
 
 
 class ExclusiveHTTPServer(ThreadingHTTPServer):
-    """Prevent multiple processes from silently binding the same port on Windows."""
+    """Prevent duplicate port binding on Windows while allowing fast restarts on Linux/Render."""
 
-    allow_reuse_address = False
+    allow_reuse_address = os.name != "nt"
 
 
 def main():
