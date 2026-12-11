@@ -12,6 +12,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 import json
+import mimetypes
 import os
 import re
 import sys
@@ -89,6 +90,24 @@ def lookup_inquiry(ref_id: str, email: str) -> dict | None:
     return None
 
 
+def resolve_public_file(clean_path: str) -> Path | None:
+    """Return the safe file Path for allowed public routes/assets, or None."""
+    if clean_path in _ALLOWED_PUBLIC_FILES:
+        rel = "index.html" if clean_path == "/" else clean_path.lstrip("/")
+        target = (BASE_DIR / rel).resolve()
+        return target if target.is_file() else None
+
+    if any(clean_path.startswith(prefix) for prefix in _ALLOWED_PUBLIC_PREFIXES):
+        rel = clean_path.lstrip("/")
+        if ".." in rel or rel.endswith("/") or "/." in clean_path:
+            return None
+        target = (BASE_DIR / rel).resolve()
+        assets_root = (BASE_DIR / "assets").resolve()
+        if target.is_file() and str(target).startswith(str(assets_root)):
+            return target
+    return None
+
+
 class TraceGridHandler(SimpleHTTPRequestHandler):
     """HTTP handler serving allowed static files and customer API endpoints."""
 
@@ -111,16 +130,7 @@ class TraceGridHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def _is_public_asset(self, path: str) -> bool:
-        if path in _ALLOWED_PUBLIC_FILES:
-            return True
-        if any(path.startswith(prefix) for prefix in _ALLOWED_PUBLIC_PREFIXES):
-            # Block directory traversal or hidden files inside /assets/
-            rel = path.lstrip("/")
-            if ".." in rel or rel.endswith("/") or "/." in path:
-                return False
-            target = (BASE_DIR / rel).resolve()
-            return target.is_file() and str(target).startswith(str((BASE_DIR / "assets").resolve()))
-        return False
+        return resolve_public_file(path) is not None
 
     def do_GET(self):
         parsed = urlparse(self.path)
