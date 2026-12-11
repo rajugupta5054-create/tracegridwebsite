@@ -17,16 +17,16 @@ function renderSharedChrome() {
     const desktopLinks = NAV_ITEMS.map((item) => {
       const isActive = item.id === activePage;
       const cls = isActive
-        ? 'text-teal-700 font-semibold relative after:absolute after:-bottom-1.5 after:inset-x-0 after:h-0.5 after:bg-teal-600 after:rounded-full'
-        : 'text-slate-600 hover:text-teal-700 transition-colors';
+        ? 'text-sky-700 font-semibold relative after:absolute after:-bottom-1.5 after:inset-x-0 after:h-0.5 after:bg-sky-600 after:rounded-full'
+        : 'text-slate-600 hover:text-sky-700 transition-colors';
       return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
     }).join('');
 
     const mobileLinks = NAV_ITEMS.map((item) => {
       const isActive = item.id === activePage;
       const cls = isActive
-        ? 'mobile-nav-link block px-3.5 py-3 rounded-lg text-base font-semibold bg-teal-50 text-teal-800 border border-teal-200'
-        : 'mobile-nav-link block px-3.5 py-3 rounded-lg text-base text-slate-700 hover:bg-slate-100';
+        ? 'mobile-nav-link block px-3.5 py-3 rounded-lg text-base font-semibold bg-sky-50 text-sky-800 border border-sky-200'
+        : 'mobile-nav-link block px-3.5 py-3 rounded-lg text-base text-slate-700 hover:bg-sky-50';
       return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
     }).join('');
 
@@ -44,13 +44,13 @@ function renderSharedChrome() {
             </nav>
 
             <div class="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
-              <button type="button" onclick="openTrackerModal()" class="inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:border-teal-600 text-slate-700 hover:text-teal-700 font-medium text-sm transition-all cursor-pointer shadow-sm">
+              <button type="button" onclick="openTrackerModal()" class="inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-2.5 rounded-lg border border-sky-200 bg-white hover:border-sky-500 text-slate-700 hover:text-sky-700 font-medium text-sm transition-all cursor-pointer shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
                 <span>Track Request</span>
               </button>
-              <a href="/contact" class="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition-all shadow-md shadow-teal-600/20">
+              <a href="/contact" class="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition-all shadow-md shadow-sky-600/20">
                 <span>Schedule Consultation</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -58,7 +58,7 @@ function renderSharedChrome() {
               </a>
             </div>
 
-            <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-700 hover:text-[#0b1f3a] hover:bg-slate-100" aria-label="Toggle Menu" aria-expanded="false">
+            <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-700 hover:text-[#0b1f3a] hover:bg-sky-100" aria-label="Toggle Menu" aria-expanded="false">
               <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
@@ -69,10 +69,10 @@ function renderSharedChrome() {
           </div>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-200 px-4 py-4 space-y-1.5 shadow-xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
+        <div id="mobile-menu" class="hidden lg:hidden border-b border-sky-100 px-4 py-4 space-y-1.5 shadow-xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
           ${mobileLinks}
-          <button type="button" onclick="closeMobileMenu(); openTrackerModal();" class="w-full text-left px-3.5 py-3 rounded-lg text-base font-medium text-teal-700 hover:bg-slate-100 cursor-pointer">Track Request Status</button>
-          <a href="/contact" class="mobile-nav-link block px-3.5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-base text-center mt-2">Schedule Consultation</a>
+          <button type="button" onclick="closeMobileMenu(); openTrackerModal();" class="w-full text-left px-3.5 py-3 rounded-lg text-base font-medium text-sky-700 hover:bg-sky-50 cursor-pointer">Track Request Status</button>
+          <a href="/contact" class="mobile-nav-link block px-3.5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-base text-center mt-2">Schedule Consultation</a>
         </div>
       </header>
     `;
@@ -80,7 +80,7 @@ function renderSharedChrome() {
 
   if (footerMount) {
     footerMount.innerHTML = `
-      <footer class="border-t border-slate-200 bg-white py-8 sm:py-10">
+      <footer class="border-t border-sky-100 bg-white py-8 sm:py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-5 text-xs text-slate-500 text-center lg:text-left">
           <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
             <img src="/assets/tracegrid-logo-light.png" alt="TraceGrid Solutions" class="h-10 sm:h-12 w-auto object-contain" />
@@ -88,54 +88,54 @@ function renderSharedChrome() {
             <span>&copy; ${new Date().getFullYear()} TraceGrid Solutions. All rights reserved.</span>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <a href="/" class="hover:text-teal-700 transition-colors py-1">Home</a>
+            <a href="/" class="hover:text-sky-700 transition-colors py-1">Home</a>
             <span class="text-slate-300">&bull;</span>
-            <a href="/services" class="hover:text-teal-700 transition-colors py-1">Services</a>
+            <a href="/services" class="hover:text-sky-700 transition-colors py-1">Services</a>
             <span class="text-slate-300">&bull;</span>
-            <a href="/solutions" class="hover:text-teal-700 transition-colors py-1">Solutions</a>
+            <a href="/solutions" class="hover:text-sky-700 transition-colors py-1">Solutions</a>
             <span class="text-slate-300">&bull;</span>
-            <a href="/about" class="hover:text-teal-700 transition-colors py-1">About</a>
+            <a href="/about" class="hover:text-sky-700 transition-colors py-1">About</a>
             <span class="text-slate-300">&bull;</span>
-            <a href="/contact" class="hover:text-teal-700 transition-colors py-1">Contact</a>
+            <a href="/contact" class="hover:text-sky-700 transition-colors py-1">Contact</a>
             <span class="text-slate-300">&bull;</span>
-            <button type="button" onclick="openLegalModal('privacy')" class="hover:text-teal-700 transition-colors cursor-pointer py-1">Privacy Policy</button>
+            <button type="button" onclick="openLegalModal('privacy')" class="hover:text-sky-700 transition-colors cursor-pointer py-1">Privacy Policy</button>
             <span class="text-slate-300">&bull;</span>
-            <button type="button" onclick="openLegalModal('terms')" class="hover:text-teal-700 transition-colors cursor-pointer py-1">Terms of Service</button>
+            <button type="button" onclick="openLegalModal('terms')" class="hover:text-sky-700 transition-colors cursor-pointer py-1">Terms of Service</button>
           </div>
         </div>
       </footer>
 
       <div id="tracker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div class="relative w-full max-w-lg rounded-2xl bg-white border border-slate-200 p-5 sm:p-8 shadow-2xl max-h-[92dvh] overflow-y-auto">
+        <div class="relative w-full max-w-lg rounded-2xl bg-white border border-sky-100 p-5 sm:p-8 shadow-2xl max-h-[92dvh] overflow-y-auto">
           <button onclick="closeTrackerModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-[#0b1f3a] cursor-pointer" aria-label="Close tracker">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
-          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Client Portal</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">Client Portal</span>
           <h3 class="font-display text-2xl font-bold text-[#0b1f3a] mt-1">Track Request Status</h3>
           <p class="text-slate-600 text-sm mt-1 mb-5">Enter your Reference ID and the email address used during submission.</p>
 
           <form id="tracker-form" class="space-y-4">
             <div>
               <label for="track-ref" class="block text-xs font-medium text-slate-700 mb-1.5">Reference ID *</label>
-              <input id="track-ref" type="text" required placeholder="e.g. TG-2026-0001" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] font-mono text-base sm:text-sm uppercase focus:outline-none focus:border-teal-600 focus:bg-white" />
+              <input id="track-ref" type="text" required placeholder="e.g. TG-2026-0001" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-sky-50/50 border border-sky-200 text-[#0b1f3a] font-mono text-base sm:text-sm uppercase focus:outline-none focus:border-sky-600 focus:bg-white" />
             </div>
             <div>
               <label for="track-email" class="block text-xs font-medium text-slate-700 mb-1.5">Email Address *</label>
-              <input id="track-email" type="email" required placeholder="name@company.com" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-teal-600 focus:bg-white" />
+              <input id="track-email" type="email" required placeholder="name@company.com" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-sky-50/50 border border-sky-200 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-sky-600 focus:bg-white" />
             </div>
-            <button type="submit" class="w-full min-h-[44px] py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-base sm:text-sm transition-all cursor-pointer">
+            <button type="submit" class="w-full min-h-[44px] py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-base sm:text-sm transition-all cursor-pointer">
               Check Status
             </button>
           </form>
 
-          <div id="tracker-result" class="hidden mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+          <div id="tracker-result" class="hidden mt-5 p-4 rounded-xl bg-sky-50/60 border border-sky-200 text-sm"></div>
         </div>
       </div>
 
       <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div class="relative w-full max-w-xl rounded-2xl bg-white border border-slate-200 p-5 sm:p-8 shadow-2xl max-h-[90dvh] overflow-y-auto">
+        <div class="relative w-full max-w-xl rounded-2xl bg-white border border-sky-100 p-5 sm:p-8 shadow-2xl max-h-[90dvh] overflow-y-auto">
           <button onclick="closeLegalModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-[#0b1f3a] cursor-pointer" aria-label="Close legal dialog">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -284,12 +284,12 @@ async function performStatusLookup(refId, email, targetBoxId = 'tracker-result')
     wrapper.className = 'space-y-2.5';
 
     const header = document.createElement('div');
-    header.className = 'flex items-center justify-between gap-2 pb-2 border-b border-slate-200';
+    header.className = 'flex items-center justify-between gap-2 pb-2 border-b border-sky-100';
     const refSpan = document.createElement('span');
-    refSpan.className = 'font-mono font-semibold text-teal-700';
+    refSpan.className = 'font-mono font-semibold text-sky-700';
     refSpan.textContent = data.ref_id;
     const statusBadge = document.createElement('span');
-    statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 text-teal-800 border border-teal-200';
+    statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200';
     statusBadge.textContent = data.status;
     header.appendChild(refSpan);
     header.appendChild(statusBadge);
@@ -345,19 +345,19 @@ function openLegalModal(type) {
 
   if (type === 'privacy') {
     content.innerHTML = `
-      <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Legal</span>
+      <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">Legal</span>
       <h3 class="font-display text-2xl font-bold text-[#0b1f3a]">Privacy Policy</h3>
       <p>TraceGrid Solutions collects only the contact and project details you voluntarily submit through our consultation and support forms (such as your name, business email, phone number, company name, and project description).</p>
       <p>We use this information solely to respond to your inquiry, provide requested engineering or support services, and allow you to track your request status using your Reference ID. We never sell, rent, or share your contact details with third-party marketers.</p>
-      <p>To request updates or deletion of your submitted inquiry data, contact <a href="mailto:rajugupta5054@gmail.com" class="text-teal-700 underline font-medium">rajugupta5054@gmail.com</a>.</p>
+      <p>To request updates or deletion of your submitted inquiry data, contact <a href="mailto:rajugupta5054@gmail.com" class="text-sky-700 underline font-medium">rajugupta5054@gmail.com</a>.</p>
     `;
   } else {
     content.innerHTML = `
-      <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Legal</span>
+      <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">Legal</span>
       <h3 class="font-display text-2xl font-bold text-[#0b1f3a]">Terms of Service</h3>
       <p>Information published on this website outlines the software engineering, web platform, and IT consulting capabilities offered by TraceGrid Solutions.</p>
       <p>Submitting an inquiry or support request initiates a consultation discussion and does not constitute a binding contract until a formal Statement of Work (SOW) or service agreement is executed by both parties.</p>
-      <p>For questions regarding active service engagements or support SLAs, please contact <a href="mailto:rajugupta5054@gmail.com" class="text-teal-700 underline font-medium">rajugupta5054@gmail.com</a> or call <a href="tel:+918248389588" class="text-teal-700 underline font-medium">+91 82483 89588</a>.</p>
+      <p>For questions regarding active service engagements or support SLAs, please contact <a href="mailto:rajugupta5054@gmail.com" class="text-sky-700 underline font-medium">rajugupta5054@gmail.com</a> or call <a href="tel:+918248389588" class="text-sky-700 underline font-medium">+91 82483 89588</a>.</p>
     `;
   }
 

@@ -1,14 +1,14 @@
-/* TraceGrid Solutions — Clean Light Executive Design System (Navy & Teal) */
+/* TraceGrid Solutions — Clean Sky Blue & Navy Design System (No Grid Lines) */
 
 :root {
-  --bg-canvas: #f8fafc;
+  --bg-canvas: #f0f9ff;
   --bg-surface: #ffffff;
-  --bg-elevated: rgba(255, 255, 255, 0.94);
-  --border-hairline: #e2e8f0;
-  --border-hover: rgba(13, 148, 136, 0.45);
+  --bg-elevated: rgba(255, 255, 255, 0.95);
+  --border-hairline: #bae6fd;
+  --border-hover: rgba(2, 132, 199, 0.45);
   --brand-navy: #0b1f3a;
-  --brand-teal: #0d9488;
   --brand-sky: #0284c7;
+  --brand-sky-bright: #0ea5e9;
   --text-main: #0b1f3a;
   --text-muted: #475569;
 }
@@ -32,11 +32,11 @@ body {
 }
 
 #navbar.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(240, 249, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: #e2e8f0;
-  box-shadow: 0 8px 28px -12px rgba(11, 31, 58, 0.12);
+  border-bottom-color: #bae6fd;
+  box-shadow: 0 8px 28px -12px rgba(2, 132, 199, 0.14);
 }
 
 #mobile-menu {
@@ -72,19 +72,16 @@ h1, h2, h3, h4, .font-display {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Subtle Architectural Grid */
+/* Clean Sky Blue Gradient Surface (Grid Lines Removed) */
 .corp-grid {
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, rgba(11, 31, 58, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 31, 58, 0.045) 1px, transparent 1px);
+  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 65%, #f8fafc 100%);
 }
 
-/* Refined Atmospheric Glow matching TraceGrid Navy & Teal */
+/* Soft Sky Blue Ambient Glow */
 .ambient-brand {
   background:
-    radial-gradient(ellipse 70% 50% at 15% 8%, rgba(13, 148, 136, 0.09), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 85% 18%, rgba(2, 132, 199, 0.07), transparent 60%);
+    radial-gradient(ellipse 70% 50% at 15% 8%, rgba(14, 165, 233, 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 18%, rgba(56, 189, 248, 0.14), transparent 60%);
 }
 
 /* Executive Surface Card */
@@ -92,8 +89,8 @@ h1, h2, h3, h4, .font-display {
   background: var(--bg-elevated);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-hairline);
-  box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.07);
+  border: 1px solid #e0f2fe;
+  box-shadow: 0 10px 30px -15px rgba(2, 132, 199, 0.12);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.25s ease,
               box-shadow 0.25s ease;
@@ -102,14 +99,14 @@ h1, h2, h3, h4, .font-display {
 @media (hover: hover) {
   .corp-card:hover {
     border-color: var(--border-hover);
-    box-shadow: 0 20px 44px -18px rgba(13, 148, 136, 0.16);
+    box-shadow: 0 20px 44px -18px rgba(2, 132, 199, 0.2);
     transform: translateY(-2px);
   }
 }
 
 /* Brand Gradient Accent */
 .text-brand-gradient {
-  background: linear-gradient(95deg, #0d9488 0%, #0284c7 100%);
+  background: linear-gradient(95deg, #0284c7 0%, #0ea5e9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -117,33 +114,33 @@ h1, h2, h3, h4, .font-display {
 
 /* Delivery Stage Selector */
 .stage-btn {
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border: 1px solid #bae6fd;
+  background: #f0f9ff;
   transition: all 0.2s ease;
 }
 
 .stage-btn:hover {
-  border-color: rgba(13, 148, 136, 0.45);
+  border-color: #0284c7;
   background: #ffffff;
 }
 
 .stage-btn.active {
-  border-color: #0d9488;
-  background: rgba(13, 148, 136, 0.08);
-  box-shadow: 0 4px 14px -4px rgba(13, 148, 136, 0.2);
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.12);
+  box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.25);
 }
 
 /* Engagement Model Tabs */
 .model-tab {
   background: #ffffff;
-  border-color: #cbd5e1;
+  border-color: #bae6fd;
   color: #334155;
 }
 
 .model-tab.active {
-  background: #0d9488;
+  background: #0284c7;
   color: #ffffff;
-  border-color: #0d9488;
+  border-color: #0284c7;
   font-weight: 600;
 }
 
@@ -164,12 +161,12 @@ h1, h2, h3, h4, .font-display {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #e0f2fe;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #7dd3fc;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #38bdf8;
 }
