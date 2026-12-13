@@ -75,6 +75,27 @@
                     </div>
 
                     <div>
+                      <label for="company" class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#075985] mb-1.5">
+                        Company / Organization <span class="font-normal normal-case text-[#64748b]">(optional)</span>
+                      </label>
+                      <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company or project name" class="studio-input" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label for="request_type" class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#075985] mb-1.5">
+                        Request Type
+                      </label>
+                      <select id="request_type" name="request_type" class="studio-input cursor-pointer">
+                        <option value="Project Inquiry">Project Inquiry</option>
+                        <option value="Consultation">Consultation</option>
+                        <option value="Website Design">Website Design</option>
+                        <option value="Support Request">Support Request</option>
+                      </select>
+                    </div>
+
+                    <div>
                       <label for="focus" class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#075985] mb-1.5">
                         Service Required <span class="text-[#075985]">*</span>
                       </label>

@@ -298,17 +298,23 @@ async function performStatusLookup(refVal, emailVal, resBox) {
     const safeName = escapeHtml(data.name || '');
     const safeRef = escapeHtml(data.ref_id || '');
     const safeFocus = escapeHtml(data.focus || 'General Inquiry');
-    const safeStatus = escapeHtml(data.status || 'Received');
+    const safeStatus = escapeHtml(data.status || 'New');
+    const safeUpdate = escapeHtml(data.customer_update || '');
     const dateStr = data.submitted_at ? new Date(data.submitted_at).toLocaleDateString() : '—';
     resBox.innerHTML = `
       <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#38bdf8]/45">
         <span class="font-mono font-bold text-[#172b3a]">${safeRef}</span>
         <span class="px-2.5 py-0.5 rounded-[4px] bg-[#075985] text-[#ffffff] text-xs font-semibold">${safeStatus}</span>
       </div>
-      <div class="text-xs text-[#172b3a] space-y-1">
+      <div class="text-xs text-[#172b3a] space-y-1.5">
         <div><strong>Submitted by:</strong> ${safeName}</div>
         <div><strong>Service:</strong> ${safeFocus}</div>
         <div><strong>Submitted on:</strong> ${dateStr}</div>
+        ${
+          safeUpdate
+            ? `<div class="pt-2 mt-2 border-t border-[#38bdf8]/35"><strong>Latest Update:</strong> ${safeUpdate}</div>`
+            : ''
+        }
       </div>
     `;
   } catch (err) {

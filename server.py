@@ -1,6 +1,6 @@
 """
 TraceGrid Solutions — Local Development & Standalone HTTP Server
-Delegates routing, security, and persistence to the modular `backend` package.
+Delegates routing, security, and persistence cleanly to `backend.router`.
 
 Run locally:   python server.py
 Run publicly:  HOST=0.0.0.0 PORT=8080 python server.py
@@ -12,15 +12,7 @@ import json
 import os
 import sys
 
-from backend.router import (
-    SECURITY_HEADERS,
-    get_content_type,
-    handle_api_get,
-    handle_consultation_post,
-    resolve_404_page,
-    resolve_public_file,
-    resolve_redirect,
-)
+from backend.router import SECURITY_HEADERS, handle_request
 from backend.storage import BASE_DIR, MAX_BODY_BYTES
 
 DEFAULT_HOST = os.environ.get("HOST", "0.0.0.0" if os.environ.get("RENDER") else "127.0.0.1")
@@ -28,99 +20,71 @@ DEFAULT_PORT = int(os.environ.get("PORT", 8080))
 
 
 class TraceGridHandler(BaseHTTPRequestHandler):
-    """HTTP handler serving clean multi-page routes, static assets, and APIs."""
+    """HTTP handler serving clean multi-page routes, static assets, admin pages, and APIs."""
 
-    def _send_security_headers(self):
+    def _is_secure(self) -> bool:
+        proto = str(self.headers.get("X-Forwarded-Proto", "")).lower()
+        return proto == "https" or bool(os.environ.get("RENDER", "").strip())
+
+    def _client_ip(self) -> str:
+        xff = str(self.headers.get("X-Forwarded-For", "")).strip()
+        if xff:
+            return xff.split(",")[0].strip()
+        return self.client_address[0] if self.client_address else "127.0.0.1"
+
+    def _dispatch(self, method: str, raw_body: bytes = b""):
+        parsed = urlparse(self.path)
+        status_code, headers, body = handle_request(
+            method=method,
+            clean_path=parsed.path,
+            query_string=parsed.query,
+            raw_body=raw_body,
+            cookie_header=self.headers.get("Cookie", ""),
+            auth_header=self.headers.get("Authorization", ""),
+            csrf_header=self.headers.get("X-CSRF-Token", ""),
+            client_ip=self._client_ip(),
+            is_secure=self._is_secure(),
+        )
+        self.send_response(status_code)
+        for name, value in headers:
+            self.send_header(name, value)
         for name, value in SECURITY_HEADERS:
             self.send_header(name, value)
-
-    def _send_json(self, status_code: int, data: dict):
-        body = json.dumps(data).encode("utf-8")
-        self.send_response(status_code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self._send_security_headers()
         self.end_headers()
-        self.wfile.write(body)
-
-    def _serve_file(self, clean_path: str, send_body: bool = True):
-        redirect_to = resolve_redirect(clean_path)
-        if redirect_to:
-            self.send_response(302)
-            self.send_header("Location", redirect_to)
-            self.send_header("Cache-Control", "no-store")
-            self._send_security_headers()
-            self.end_headers()
-            return
-
-        target = resolve_public_file(clean_path)
-        if not target:
-            if clean_path.startswith("/api/"):
-                self._send_json(404, {"error": "Not found"})
-                return
-            not_found_page = resolve_404_page()
-            if not not_found_page:
-                self._send_json(404, {"error": "Not found"})
-                return
-            data = not_found_page.read_bytes()
-            self.send_response(404)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(data)))
-            self._send_security_headers()
-            self.end_headers()
-            if send_body:
-                self.wfile.write(data)
-            return
-
-        data = target.read_bytes()
-        self.send_response(200)
-        self.send_header("Content-Type", get_content_type(target))
-        self.send_header("Content-Length", str(len(data)))
-        self._send_security_headers()
-        self.end_headers()
-        if send_body:
-            self.wfile.write(data)
+        if body and method != "HEAD":
+            self.wfile.write(body)
 
     def do_HEAD(self):
-        parsed = urlparse(self.path)
-        api_res = handle_api_get(parsed.path, parsed.query, self.headers.get("Authorization", ""))
-        if api_res is not None:
-            status_code, _ = api_res
-            self.send_response(status_code)
-            self._send_security_headers()
-            self.end_headers()
-            return
-        self._serve_file(parsed.path, send_body=False)
+        self._dispatch("HEAD")
 
     def do_GET(self):
-        parsed = urlparse(self.path)
-        api_res = handle_api_get(parsed.path, parsed.query, self.headers.get("Authorization", ""))
-        if api_res is not None:
-            status_code, payload = api_res
-            self._send_json(status_code, payload)
-            return
-        self._serve_file(parsed.path, send_body=True)
+        self._dispatch("GET")
 
-    def do_POST(self):
-        parsed = urlparse(self.path)
-        if parsed.path != "/api/consultation":
-            self._send_json(404, {"error": "Endpoint not found"})
-            return
-
+    def _handle_write(self, method: str):
         try:
             content_length = int(self.headers.get("Content-Length", 0))
         except ValueError:
-            self._send_json(400, {"error": "Invalid Content-Length header"})
+            self.send_response(400)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps({"error": "Invalid Content-Length header"}).encode("utf-8"))
             return
 
-        if content_length <= 0 or content_length > MAX_BODY_BYTES:
-            self._send_json(413, {"error": "Request payload size out of bounds."})
+        if content_length < 0 or content_length > MAX_BODY_BYTES:
+            self.send_response(413)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps({"error": "Request payload size out of bounds."}).encode("utf-8"))
             return
 
-        raw_body = self.rfile.read(content_length)
-        status_code, payload = handle_consultation_post(raw_body)
-        self._send_json(status_code, payload)
+        raw_body = self.rfile.read(content_length) if content_length > 0 else b""
+        self._dispatch(method, raw_body)
+
+    def do_POST(self):
+        self._handle_write("POST")
+
+    def do_PATCH(self):
+        self._handle_write("PATCH")
 
 
 class ExclusiveHTTPServer(ThreadingHTTPServer):
@@ -135,6 +99,8 @@ def main():
     for arg in sys.argv[1:]:
         if arg.isdigit():
             port = int(arg)
+        elif arg.startswith("--port=") and arg.split("=", 1)[1].isdigit():
+            port = int(arg.split("=", 1)[1])
         elif arg == "--public":
             host = "0.0.0.0"
 
