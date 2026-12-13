@@ -1,34 +1,31 @@
-// Services Page — Plain-English Engagement Options
+// Services Page — Short Engagement Options
 
 const ENGAGEMENT_MODELS = [
   {
-    title: 'One-Time Project Build',
-    description:
-      'Best when you need a new website, internal tool, or custom software built from scratch with a clear scope, agreed timeline, and fixed milestones.',
+    title: 'One-Time Project',
+    description: 'For a new website or custom software built from start to launch at an agreed price.',
     points: [
-      'Written scope & price before work begins',
-      'Regular preview links to test features early',
-      'Full source code & deployment handed over to you',
+      'Clear scope & quote upfront',
+      'Preview links during build',
+      'Full source code handover',
     ],
   },
   {
-    title: 'Monthly Support & Maintenance',
-    description:
-      'Best when you already have a website or software running and want a dependable engineer on call to fix bugs, update features, and watch backups.',
+    title: 'Monthly Support',
+    description: 'For existing software or websites that need regular backups, fixes, and updates.',
     points: [
-      'Fast response when something breaks or slows down',
-      'Routine server, security, and dependency updates',
-      'Monthly hours included for small feature additions',
+      'Fast bug & error fixes',
+      'Routine backups & updates',
+      'Monthly hours for small changes',
     ],
   },
   {
-    title: 'Modifying & Fixing Existing Code',
-    description:
-      'Best when an older program needs new features added, speed improvements, or bug fixes after its original developer moved on.',
+    title: 'Fixing Existing Code',
+    description: 'For older programs that need bug fixes, speed tuning, or new features added.',
     points: [
-      'Honest review of your current code & database',
-      'Targeted fixes without rewriting everything unnecessarily',
-      'Clean documentation so future updates stay simple',
+      'Honest code & database check',
+      'Targeted fixes without full rebuilds',
+      'Clean notes for future edits',
     ],
   },
 ];
@@ -43,12 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!m) return;
     card.innerHTML = `
       <div class="grid md:grid-cols-12 gap-6 items-start">
-        <div class="md:col-span-7 space-y-2.5">
+        <div class="md:col-span-7 space-y-2">
           <h3 class="font-display text-xl font-bold text-[#0b1f3a]">${m.title}</h3>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${m.description}</p>
         </div>
         <div class="md:col-span-5 space-y-2 border-t md:border-t-0 md:border-l border-slate-200 pt-4 md:pt-0 md:pl-6">
-          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">What is included</div>
           ${m.points
             .map(
               (p) => `

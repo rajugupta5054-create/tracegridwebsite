@@ -1,38 +1,35 @@
-// What We Build Page — Practical Software Examples & Details Modal
+// What We Build Page — Short Software Examples & Details Modal
 
 const EXAMPLES = [
   {
-    title: 'Billing, Stock & Office Workflow Software',
-    overview:
-      'Many businesses run on dozens of Excel sheets and WhatsApp messages until things start getting missed. We build simple, reliable web tools tailored to how your office actually tracks orders, invoices, stock, and staff updates.',
+    title: 'Billing, Stock & Office Tools',
+    overview: 'Replace scattered spreadsheets with one web tool for orders, invoices, stock alerts, and daily reports.',
     parts: [
-      { name: 'Screens for your staff', detail: 'Clean forms and tables with separate logins for staff, managers, and owners.' },
-      { name: 'Calculations & reports', detail: 'Automatic invoice PDFs, GST-ready summaries, low-stock alerts, and Excel exports.' },
-      { name: 'Safe data storage', detail: 'Organized SQL database with daily backups so nothing gets lost.' },
+      { name: 'Staff screens', detail: 'Simple forms and tables with separate logins for staff and owners.' },
+      { name: 'Invoices & exports', detail: 'Automatic PDF invoices, stock warnings, and Excel reports.' },
+      { name: 'Safe backups', detail: 'Stored in an SQL database with daily backups.' },
     ],
-    tools: ['React / HTML5', 'Python / Node.js', 'PostgreSQL', 'PDF & Excel Export'],
+    tools: ['React / HTML5', 'Python / Node.js', 'PostgreSQL'],
   },
   {
-    title: 'Company Websites & Customer Portals',
-    overview:
-      'A clear, fast website builds immediate trust when new customers search for your business. For service companies, we also add login portals where clients can submit requests, download documents, or check order status.',
+    title: 'Websites & Client Portals',
+    overview: 'Fast company websites built for phones and laptops, with optional login portals for clients.',
     parts: [
-      { name: 'Mobile-friendly pages', detail: 'Designed to read cleanly on phones, tablets, and laptops without zooming or clutter.' },
-      { name: 'Contact & inquiry tools', detail: 'Direct email, phone, WhatsApp links, and forms that save inquiries neatly.' },
-      { name: 'Search-ready markup', detail: 'Fast loading pages structured properly so Google indexes your business cleanly.' },
+      { name: 'Mobile & laptop ready', detail: 'Clean layout that reads easily on any screen size.' },
+      { name: 'Easy contact', detail: 'Direct phone, email, WhatsApp, and inquiry forms.' },
+      { name: 'Request tracking', detail: 'Clients can check their inquiry status with a Reference ID.' },
     ],
-    tools: ['Responsive Web Design', 'Tailwind CSS', 'JavaScript', 'Python Backend'],
+    tools: ['HTML5 & Tailwind', 'JavaScript', 'Python Backend'],
   },
   {
-    title: 'Fixing & Maintaining Existing Software',
-    overview:
-      'Already have a website or custom program that throws errors, loads slowly, or needs new features? We step in, figure out how it works, fix what is broken, and keep it healthy going forward.',
+    title: 'Software Fixes & Care',
+    overview: 'Stepping in to fix bugs, speed up slow pages, and maintain websites or programs you already own.',
     parts: [
-      { name: 'Code & database checkup', detail: 'Find out why pages are slow, where errors come from, and what packages are outdated.' },
-      { name: 'Targeted bug fixes', detail: 'Clean patches and database query fixes without forcing an expensive full rewrite.' },
-      { name: 'Ongoing monthly care', detail: 'Regular backups, security checks, and quick help whenever your team needs an adjustment.' },
+      { name: 'Code checkup', detail: 'Find out why pages are slow or throwing errors.' },
+      { name: 'Targeted fixes', detail: 'Clean patches without forcing an unnecessary rewrite.' },
+      { name: 'Monthly care', detail: 'Regular backups, updates, and quick help when needed.' },
     ],
-    tools: ['Code Review', 'Bug Fixing', 'SQL Tuning', 'Backups & Hosting'],
+    tools: ['Bug Fixing', 'SQL Tuning', 'Backups & Hosting'],
   },
 ];
 
@@ -55,12 +52,12 @@ function openBlueprint(index) {
     <h3 class="font-display text-2xl font-bold text-[#0b1f3a]">${item.title}</h3>
     <p class="text-slate-600 text-sm leading-relaxed">${item.overview}</p>
 
-    <div class="space-y-3 pt-2">
+    <div class="space-y-2.5 pt-1">
       ${item.parts
         .map(
           (p) => `
-        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
-          <div class="text-xs font-semibold text-[#0b1f3a] mb-1">${p.name}</div>
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="text-xs font-semibold text-[#0b1f3a] mb-0.5">${p.name}</div>
           <p class="text-slate-600 text-sm">${p.detail}</p>
         </div>
       `
@@ -68,13 +65,10 @@ function openBlueprint(index) {
         .join('')}
     </div>
 
-    <div class="pt-2">
-      <div class="text-xs font-medium text-slate-500 mb-2">Common tools we use for this:</div>
-      <div class="flex flex-wrap gap-2">
-        ${item.tools
-          .map((t) => `<span class="text-xs px-2.5 py-1 rounded-md bg-[#dff2fc] text-[#0b1f3a] font-medium">${t}</span>`)
-          .join('')}
-      </div>
+    <div class="pt-1 flex flex-wrap gap-2">
+      ${item.tools
+        .map((t) => `<span class="text-xs px-2.5 py-1 rounded-md bg-[#dff2fc] text-[#0b1f3a] font-medium">${t}</span>`)
+        .join('')}
     </div>
 
     <div class="pt-4 border-t border-slate-200 flex flex-wrap justify-end gap-3">

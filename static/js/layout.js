@@ -79,8 +79,8 @@ function renderSharedChrome() {
           <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-white/10">
             <div class="lg:col-span-5 space-y-3">
               <img src="/assets/tracegrid-logo.png" alt="TraceGrid Solutions" class="h-11 sm:h-12 w-auto object-contain" />
-              <p class="text-sm text-slate-300 max-w-sm leading-relaxed">
-                Tracing Ideas into Working Software. We write custom programs, design websites, and support client software.
+              <p class="text-sm text-slate-300 max-w-sm">
+                Tracing Ideas into Working Software.
               </p>
               <p class="text-xs font-mono text-sky-200/80">MSME Registered &middot; UDYAM-TN-28-0238013</p>
             </div>
@@ -101,16 +101,16 @@ function renderSharedChrome() {
               <ul class="space-y-2 text-sm">
                 <li><a href="mailto:rajugupta5054@gmail.com" class="hover:text-white transition-colors break-all sm:break-normal">rajugupta5054@gmail.com</a></li>
                 <li><a href="tel:+918248389588" class="hover:text-white transition-colors">+91 82483 89588</a></li>
-                <li><a href="https://wa.me/918248389588" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp Message &rarr;</a></li>
+                <li><a href="https://wa.me/918248389588" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp &rarr;</a></li>
                 <li class="pt-1">
-                  <button type="button" onclick="openTrackerModal()" class="text-xs text-sky-300 hover:underline cursor-pointer">Check an existing request &rarr;</button>
+                  <button type="button" onclick="openTrackerModal()" class="text-xs text-sky-300 hover:underline cursor-pointer">Track a request &rarr;</button>
                 </li>
               </ul>
             </div>
           </div>
 
           <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <p>&copy; ${new Date().getFullYear()} TraceGrid Solutions. All rights reserved.</p>
+            <p>&copy; ${new Date().getFullYear()} TraceGrid Solutions.</p>
             <div class="flex items-center gap-5">
               <button type="button" onclick="openLegalModal('privacy')" class="hover:text-white transition-colors cursor-pointer">Privacy</button>
               <button type="button" onclick="openLegalModal('terms')" class="hover:text-white transition-colors cursor-pointer">Terms</button>
@@ -126,8 +126,8 @@ function renderSharedChrome() {
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
-          <h3 class="font-display text-xl font-bold text-[#0b1f3a]">Check Your Request Status</h3>
-          <p class="text-slate-600 text-sm mt-1 mb-5">Enter the Reference ID and email address you used when sending your message.</p>
+          <h3 class="font-display text-xl font-bold text-[#0b1f3a]">Check Request Status</h3>
+          <p class="text-slate-600 text-sm mt-1 mb-5">Enter your Reference ID and email.</p>
 
           <form id="tracker-form" class="space-y-4">
             <div>
@@ -135,11 +135,11 @@ function renderSharedChrome() {
               <input id="track-ref" type="text" required placeholder="e.g. TG-2026-0001" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] font-mono text-base sm:text-sm uppercase focus:outline-none focus:border-[#0b1f3a] focus:bg-white" />
             </div>
             <div>
-              <label for="track-email" class="block text-xs font-medium text-slate-700 mb-1.5">Email Address *</label>
+              <label for="track-email" class="block text-xs font-medium text-slate-700 mb-1.5">Email *</label>
               <input id="track-email" type="email" required placeholder="you@company.com" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-[#0b1f3a] focus:bg-white" />
             </div>
             <button type="submit" class="w-full min-h-[44px] py-2.5 rounded-lg bg-[#0b1f3a] hover:bg-[#14335e] text-white font-medium text-base sm:text-sm transition-colors cursor-pointer">
-              Look Up Status
+              Check Status
             </button>
           </form>
 
@@ -154,7 +154,7 @@ function renderSharedChrome() {
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
-          <div id="legal-modal-content" class="space-y-4 text-sm text-slate-600 leading-relaxed"></div>
+          <div id="legal-modal-content" class="space-y-3 text-sm text-slate-600 leading-relaxed"></div>
         </div>
       </div>
     `;
@@ -244,7 +244,7 @@ async function performStatusLookup(refId, email, targetBoxId = 'tracker-result')
   if (!resultBox) return;
 
   resultBox.classList.remove('hidden');
-  resultBox.innerHTML = '<span class="text-slate-500">Checking request status...</span>';
+  resultBox.innerHTML = '<span class="text-slate-500">Checking status...</span>';
 
   try {
     const params = new URLSearchParams({ ref: refId, email });
@@ -331,14 +331,13 @@ function openLegalModal(type) {
   if (type === 'privacy') {
     content.innerHTML = `
       <h3 class="font-display text-xl font-bold text-[#0b1f3a]">Privacy Policy</h3>
-      <p>TraceGrid Solutions only stores the details you submit in our contact form (name, email, phone, company, and project notes) so we can reply to you and let you look up your request status.</p>
-      <p>We never sell or share your details with third parties. To update or remove an inquiry you sent, write to <a href="mailto:rajugupta5054@gmail.com" class="text-[#0369a1] underline">rajugupta5054@gmail.com</a>.</p>
+      <p>We only save what you type into our contact form so we can reply and let you check your request status.</p>
+      <p>We never share or sell your contact info. To delete an inquiry, email <a href="mailto:rajugupta5054@gmail.com" class="text-[#0369a1] underline">rajugupta5054@gmail.com</a>.</p>
     `;
   } else {
     content.innerHTML = `
-      <h3 class="font-display text-xl font-bold text-[#0b1f3a]">Terms of Service</h3>
-      <p>This website shares an overview of the software development, web-page design, and support services provided by TraceGrid Solutions.</p>
-      <p>Sending a contact inquiry starts a conversation about your project and does not create a binding contract until both sides agree on written project scope and pricing.</p>
+      <h3 class="font-display text-xl font-bold text-[#0b1f3a]">Terms</h3>
+      <p>Sending an inquiry starts a conversation about your software or website—no work or charge starts until we both agree in writing.</p>
       <p>Questions? Email <a href="mailto:rajugupta5054@gmail.com" class="text-[#0369a1] underline">rajugupta5054@gmail.com</a> or call <a href="tel:+918248389588" class="text-[#0369a1] underline">+91 82483 89588</a>.</p>
     `;
   }
