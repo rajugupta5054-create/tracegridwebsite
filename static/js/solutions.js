@@ -1,79 +1,123 @@
-// What We Build Page — Short Software Examples & Details Modal
+// Our Work / Projects Page — Project Brief Modal Controller
 
-const EXAMPLES = [
+const STUDIO_PROJECTS = [
   {
-    title: 'Billing, Stock & Office Tools',
-    overview: 'Replace scattered spreadsheets with one web tool for orders, invoices, stock alerts, and daily reports.',
-    parts: [
-      { name: 'Staff screens', detail: 'Simple forms and tables with separate logins for staff and owners.' },
-      { name: 'Invoices & exports', detail: 'Automatic PDF invoices, stock warnings, and Excel reports.' },
-      { name: 'Safe backups', detail: 'Stored in an SQL database with daily backups.' },
+    code: 'PROJECT 01 · TRACEFORGE',
+    status: 'Studio R&D / Active Prototype',
+    title: 'TraceForge',
+    subtitle: 'Blockchain-enabled Digital Thread Traceability Platform',
+    overview:
+      'TraceForge focuses on verifiable provenance and digital thread tracking. Each step an item or batch goes through is recorded in sequence and anchored cryptographically so later inspections can validate record integrity.',
+    problem:
+      'Distributed workflows rely heavily on manual spreadsheets and disconnected partner logs, making audit trails fragile and slow to verify when defects or compliance checks arise.',
+    highlights: [
+      'Chronological event linkage connecting origin, handling, and inspection stages',
+      'Cryptographic digest generation to surface tampering or missing sequence entries',
+      'Clean search interface for tracing batch ancestry without sorting raw log files',
     ],
-    tools: ['React / HTML5', 'Python / Node.js', 'PostgreSQL'],
+    stack: ['Distributed Ledger Logic', 'Python API Services', 'Audit Trail Model', 'Web Dashboard'],
+    note: 'Developed as an internal studio R&D platform by TraceGrid Solutions.',
   },
   {
-    title: 'Websites & Client Portals',
-    overview: 'Fast company websites built for phones and laptops, with optional login portals for clients.',
-    parts: [
-      { name: 'Mobile & laptop ready', detail: 'Clean layout that reads easily on any screen size.' },
-      { name: 'Easy contact', detail: 'Direct phone, email, WhatsApp, and inquiry forms.' },
-      { name: 'Request tracking', detail: 'Clients can check their inquiry status with a Reference ID.' },
+    code: 'PROJECT 02 · PROJECT SANKET',
+    status: 'Active Research Prototype',
+    title: 'Project SANKET',
+    subtitle: 'AI-assisted multilingual investigative interview analysis platform',
+    overview:
+      'Project SANKET helps reviewers manage long recorded interviews in multiple languages. It structures transcripts with timestamps and topic notes so human analysts can verify facts cleanly.',
+    problem:
+      'Reviewing multi-hour field or investigative interviews across regional languages manually takes considerable time and increases the risk of overlooking key timeline details.',
+    highlights: [
+      'Multilingual speech-to-text drafting paired with speaker segments',
+      'Timeline markers linking review notes directly back to audio timestamps',
+      'Human-in-the-loop editing and structured summary export',
     ],
-    tools: ['HTML5 & Tailwind', 'JavaScript', 'Python Backend'],
+    stack: ['Python', 'Speech & NLP Tooling', 'Time-Coded Review UI', 'Case Indexing'],
+    note: 'Built as a studio software prototype focused on responsible human-guided review.',
   },
   {
-    title: 'Software Fixes & Care',
-    overview: 'Stepping in to fix bugs, speed up slow pages, and maintain websites or programs you already own.',
-    parts: [
-      { name: 'Code checkup', detail: 'Find out why pages are slow or throwing errors.' },
-      { name: 'Targeted fixes', detail: 'Clean patches without forcing an unnecessary rewrite.' },
-      { name: 'Monthly care', detail: 'Regular backups, updates, and quick help when needed.' },
+    code: 'PROJECT 03 · GEOTRACE',
+    status: 'Concept & Community Prototype',
+    title: 'GeoTrace',
+    subtitle: 'Community awareness and location-awareness initiative',
+    overview:
+      'GeoTrace brings neighborhood-level visibility into an organized geospatial interface, helping residents and local volunteers view and communicate location-specific updates clearly.',
+    problem:
+      'Important neighborhood conditions and local awareness notes often scatter across informal messaging apps without accurate location context.',
+    highlights: [
+      'Map-centered entry and discovery designed for clear spatial understanding',
+      'Mobile-first submission flow built to work cleanly on everyday smartphones',
+      'Simple categorization so residents can find relevant local updates fast',
     ],
-    tools: ['Bug Fixing', 'SQL Tuning', 'Backups & Hosting'],
+    stack: ['Geospatial Web Maps', 'HTML5 / JavaScript', 'Location Data Services', 'Mobile-First UI'],
+    note: 'Developed as a community awareness initiative by TraceGrid Solutions.',
   },
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-  const modal = document.getElementById('blueprint-modal');
+  const modal = document.getElementById('project-modal');
   if (modal) {
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeBlueprintModal();
+      if (e.target === modal) closeProjectModal();
     });
   }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeProjectModal();
+  });
 });
 
-function openBlueprint(index) {
-  const item = EXAMPLES[index];
-  const modal = document.getElementById('blueprint-modal');
-  const content = document.getElementById('blueprint-modal-content');
-  if (!item || !modal || !content) return;
+function openProjectModal(index) {
+  const project = STUDIO_PROJECTS[index];
+  const modal = document.getElementById('project-modal');
+  const content = document.getElementById('project-modal-content');
+  if (!project || !modal || !content) return;
 
   content.innerHTML = `
-    <h3 class="font-display text-2xl font-bold text-[#0b1f3a]">${item.title}</h3>
-    <p class="text-slate-600 text-sm leading-relaxed">${item.overview}</p>
-
-    <div class="space-y-2.5 pt-1">
-      ${item.parts
-        .map(
-          (p) => `
-        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-          <div class="text-xs font-semibold text-[#0b1f3a] mb-0.5">${p.name}</div>
-          <p class="text-slate-600 text-sm">${p.detail}</p>
+    <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#e5edf2]">
+      <div>
+        <div class="font-mono text-xs font-semibold text-[#64748b]">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#8ecfef] mr-1.5 align-middle"></span>${project.code}
         </div>
-      `
-        )
-        .join('')}
+        <h3 id="project-modal-title" class="font-display text-2xl sm:text-3xl font-bold text-[#172b3a] mt-1">${project.title}</h3>
+        <p class="text-sm font-medium text-[#64748b] mt-1">${project.subtitle}</p>
+      </div>
+      <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="min-w-[36px] min-h-[36px] rounded-[4px] border border-[#e5edf2] flex items-center justify-center text-[#172b3a] hover:bg-[#f8fafc] cursor-pointer">&times;</button>
     </div>
 
-    <div class="pt-1 flex flex-wrap gap-2">
-      ${item.tools
-        .map((t) => `<span class="text-xs px-2.5 py-1 rounded-md bg-[#dff2fc] text-[#0b1f3a] font-medium">${t}</span>`)
-        .join('')}
+    <div class="space-y-4 text-sm text-[#475569] leading-relaxed">
+      <div>
+        <span class="inline-block px-2.5 py-1 rounded-[4px] bg-[#dff3fc] text-[#172b3a] text-xs font-semibold">${project.status}</span>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#64748b] mb-1">Overview</h4>
+        <p>${project.overview}</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#64748b] mb-1">Problem Addressed</h4>
+        <p>${project.problem}</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#64748b] mb-2">Core Capabilities</h4>
+        <ul class="space-y-1.5">
+          ${project.highlights
+            .map((h) => `<li class="flex items-start gap-2"><span class="text-[#8ecfef] font-bold">&bull;</span><span>${h}</span></li>`)
+            .join('')}
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#64748b] mb-2">Technology Stack</h4>
+        <div class="flex flex-wrap gap-2">
+          ${project.stack
+            .map((s) => `<span class="px-2.5 py-1 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] text-xs font-medium text-[#172b3a]">${s}</span>`)
+            .join('')}
+        </div>
+      </div>
+      <p class="text-xs text-[#64748b] italic">${project.note}</p>
     </div>
 
-    <div class="pt-4 border-t border-slate-200 flex flex-wrap justify-end gap-3">
-      <button onclick="closeBlueprintModal()" class="min-h-[44px] px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium cursor-pointer">Close</button>
-      <a href="/contact" class="min-h-[44px] inline-flex items-center px-5 py-2 rounded-lg bg-[#0b1f3a] hover:bg-[#14335e] text-white text-sm font-medium">Ask About This</a>
+    <div class="pt-4 border-t border-[#e5edf2] flex flex-wrap justify-end gap-3">
+      <button type="button" onclick="closeProjectModal()" class="btn-studio-outline cursor-pointer">Close</button>
+      <a href="/contact" class="btn-studio-sky">Discuss This Project</a>
     </div>
   `;
 
@@ -82,8 +126,8 @@ function openBlueprint(index) {
   document.body.style.overflow = 'hidden';
 }
 
-function closeBlueprintModal() {
-  const modal = document.getElementById('blueprint-modal');
+function closeProjectModal() {
+  const modal = document.getElementById('project-modal');
   if (!modal) return;
   modal.classList.add('hidden');
   modal.classList.remove('flex');

@@ -17,7 +17,9 @@ from backend.router import (
     get_content_type,
     handle_api_get,
     handle_consultation_post,
+    resolve_404_page,
     resolve_public_file,
+    resolve_redirect,
 )
 from backend.storage import BASE_DIR, MAX_BODY_BYTES
 
@@ -43,9 +45,32 @@ class TraceGridHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _serve_file(self, clean_path: str, send_body: bool = True):
+        redirect_to = resolve_redirect(clean_path)
+        if redirect_to:
+            self.send_response(302)
+            self.send_header("Location", redirect_to)
+            self.send_header("Cache-Control", "no-store")
+            self._send_security_headers()
+            self.end_headers()
+            return
+
         target = resolve_public_file(clean_path)
         if not target:
-            self._send_json(404, {"error": "Not found"})
+            if clean_path.startswith("/api/"):
+                self._send_json(404, {"error": "Not found"})
+                return
+            not_found_page = resolve_404_page()
+            if not not_found_page:
+                self._send_json(404, {"error": "Not found"})
+                return
+            data = not_found_page.read_bytes()
+            self.send_response(404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self._send_security_headers()
+            self.end_headers()
+            if send_body:
+                self.wfile.write(data)
             return
 
         data = target.read_bytes()

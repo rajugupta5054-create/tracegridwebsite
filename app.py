@@ -11,7 +11,9 @@ from backend.router import (
     get_content_type,
     handle_api_get,
     handle_consultation_post,
+    resolve_404_page,
     resolve_public_file,
+    resolve_redirect,
 )
 from backend.storage import MAX_BODY_BYTES
 
@@ -44,9 +46,31 @@ def app(environ, start_response):
             status_code, payload = api_res
             return _json_response(start_response, status_code, payload)
 
+        redirect_to = resolve_redirect(clean_path)
+        if redirect_to:
+            headers = [
+                ("Location", redirect_to),
+                ("Cache-Control", "no-store"),
+                *SECURITY_HEADERS,
+            ]
+            start_response("302 Found", headers)
+            return [b""]
+
         target = resolve_public_file(clean_path)
         if not target:
-            return _json_response(start_response, 404, {"error": "Not found"})
+            if clean_path.startswith("/api/"):
+                return _json_response(start_response, 404, {"error": "Not found"})
+            not_found_page = resolve_404_page()
+            if not not_found_page:
+                return _json_response(start_response, 404, {"error": "Not found"})
+            body = not_found_page.read_bytes()
+            headers = [
+                ("Content-Type", "text/html; charset=utf-8"),
+                ("Content-Length", str(len(body))),
+                *SECURITY_HEADERS,
+            ]
+            start_response("404 Not Found", headers)
+            return [b""] if method == "HEAD" else [body]
 
         data = target.read_bytes()
         headers = [

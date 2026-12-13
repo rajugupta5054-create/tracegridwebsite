@@ -25,9 +25,14 @@ PAGE_ROUTES = {
     "/services": "pages/services.html",
     "/services.html": "pages/services.html",
     "/pages/services.html": "pages/services.html",
-    "/solutions": "pages/solutions.html",
-    "/solutions.html": "pages/solutions.html",
-    "/pages/solutions.html": "pages/solutions.html",
+    "/work": "pages/work.html",
+    "/work.html": "pages/work.html",
+    "/our-work": "pages/work.html",
+    "/pages/work.html": "pages/work.html",
+    "/work/traceforge": "pages/projects/traceforge.html",
+    "/work/project-sanket": "pages/projects/project-sanket.html",
+    "/work/sanket": "pages/projects/project-sanket.html",
+    "/work/geotrace": "pages/projects/geotrace.html",
     "/about": "pages/about.html",
     "/about.html": "pages/about.html",
     "/pages/about.html": "pages/about.html",
@@ -36,6 +41,14 @@ PAGE_ROUTES = {
     "/pages/contact.html": "pages/contact.html",
     "/favicon.ico": "assets/tracegrid-logo-light.png",
 }
+
+REDIRECT_ROUTES = {
+    "/solutions": "/work",
+    "/solutions.html": "/work",
+    "/pages/solutions.html": "/work",
+}
+
+NOT_FOUND_PAGE = "pages/404.html"
 
 ALLOWED_ASSET_DIRS = ("assets", "static")
 
@@ -55,6 +68,18 @@ SECURITY_HEADERS = [
     ("X-Frame-Options", "SAMEORIGIN"),
     ("Referrer-Policy", "strict-origin-when-cross-origin"),
 ]
+
+
+def resolve_redirect(clean_path: str) -> str | None:
+    """Return canonical destination path if clean_path is a legacy redirect."""
+    normalized = clean_path.rstrip("/") or "/"
+    return REDIRECT_ROUTES.get(normalized)
+
+
+def resolve_404_page() -> Path | None:
+    """Resolve the HTML 404 error page if present."""
+    target = (BASE_DIR / NOT_FOUND_PAGE).resolve()
+    return target if target.is_file() else None
 
 
 def resolve_public_file(clean_path: str) -> Path | None:

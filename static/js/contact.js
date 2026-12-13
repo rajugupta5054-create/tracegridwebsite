@@ -1,10 +1,13 @@
-// Contact Page — Inquiry Submission & Inline Request Status Tracker
+// Contact Page — Inquiry Form Submission & Genuine Success/Error Handling
+
+let lastSubmitted = { refId: '', email: '' };
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('consultation-form');
   const formWrap = document.getElementById('consultation-form-wrap');
-  const successWrap = document.getElementById('consultation-success');
+  const successBox = document.getElementById('consultation-success');
   const errorBox = document.getElementById('form-error');
+  const submitBtn = document.getElementById('submit-inquiry-btn');
 
   if (form) {
     form.addEventListener('submit', async (e) => {
@@ -14,20 +17,41 @@ document.addEventListener('DOMContentLoaded', () => {
         errorBox.textContent = '';
       }
 
-      const btn = form.querySelector('button[type="submit"]');
-      const orig = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Submitting...';
+      const name = document.getElementById('name')?.value.trim() || '';
+      const email = document.getElementById('email')?.value.trim() || '';
+      const phone = document.getElementById('phone')?.value.trim() || '';
+      const focus = document.getElementById('focus')?.value.trim() || '';
+      const details = document.getElementById('details')?.value.trim() || '';
+      const companyEl = document.getElementById('company');
+      const requestTypeEl = document.getElementById('request_type');
+
+      if (name.length < 2) {
+        showFormError('Please enter your full name (at least 2 characters).');
+        document.getElementById('name')?.focus();
+        return;
+      }
+
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        showFormError('Please enter a valid email address so we can reply.');
+        document.getElementById('email')?.focus();
+        return;
+      }
 
       const payload = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        phone: document.getElementById('phone')?.value || '',
-        company: document.getElementById('company')?.value || '',
-        request_type: document.getElementById('request_type')?.value || 'New Project Consultation',
-        focus: document.getElementById('focus').value,
-        details: document.getElementById('details').value,
+        name,
+        email,
+        phone,
+        company: companyEl ? companyEl.value.trim() : '',
+        request_type: requestTypeEl ? requestTypeEl.value : 'Project Inquiry',
+        focus: focus || 'Custom Software Development',
+        details,
       };
+
+      const defaultLabel = submitBtn ? submitBtn.textContent : 'Send Project Inquiry';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
 
       try {
         const res = await fetch('/api/consultation', {
@@ -35,69 +59,75 @@ document.addEventListener('DOMContentLoaded', () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.error || 'Submission failed. Please check your details.');
+        const data = await res.json();
+
+        // Only reveal success view if backend persisted the record and returned a real reference ID
+        if (res.status !== 201 || !res.ok || !data.ref_id) {
+          showFormError(data.error || 'Could not submit your inquiry. Please check the fields and try again.');
+          return;
         }
 
-        window.__lastSubmittedInquiry = {
-          ref_id: data.ref_id || '',
-          email: payload.email.trim(),
-        };
+        lastSubmitted = { refId: data.ref_id, email };
         const refEl = document.getElementById('success-ref-id');
-        if (refEl) refEl.textContent = data.ref_id || 'CONFIRMED';
+        const statusEl = document.getElementById('success-status');
+        if (refEl) refEl.textContent = data.ref_id;
+        if (statusEl) statusEl.textContent = data.status || 'Received';
 
-        formWrap.classList.add('hidden');
-        successWrap.classList.remove('hidden');
+        if (formWrap) formWrap.classList.add('hidden');
+        if (successBox) successBox.classList.remove('hidden');
+        form.reset();
       } catch (err) {
-        if (errorBox) {
-          errorBox.textContent = err.message || 'Unable to reach server. Please try again.';
-          errorBox.classList.remove('hidden');
-          errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
+        showFormError('Unable to reach the server right now. Please try again in a moment.');
       } finally {
-        btn.disabled = false;
-        btn.textContent = orig;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultLabel;
+        }
       }
     });
   }
 
-  // Inline page tracker form
   const inlineTracker = document.getElementById('inline-tracker-form');
   if (inlineTracker) {
     inlineTracker.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const refVal = document.getElementById('inline-track-ref').value.trim();
-      const emailVal = document.getElementById('inline-track-email').value.trim();
-      await performStatusLookup(refVal, emailVal, 'inline-tracker-result');
+      const refVal = document.getElementById('inline-track-ref')?.value.trim() || '';
+      const emailVal = document.getElementById('inline-track-email')?.value.trim() || '';
+      const resBox = document.getElementById('inline-tracker-result');
+      if (typeof performStatusLookup === 'function') {
+        await performStatusLookup(refVal, emailVal, resBox);
+      }
     });
+  }
+
+  function showFormError(message) {
+    if (!errorBox) return;
+    errorBox.textContent = message;
+    errorBox.classList.remove('hidden');
+    errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 });
 
 function resetConsultationForm() {
-  const form = document.getElementById('consultation-form');
   const formWrap = document.getElementById('consultation-form-wrap');
-  const successWrap = document.getElementById('consultation-success');
+  const successBox = document.getElementById('consultation-success');
   const errorBox = document.getElementById('form-error');
-  if (form) form.reset();
-  if (errorBox) {
-    errorBox.classList.add('hidden');
-    errorBox.textContent = '';
-  }
-  if (successWrap) successWrap.classList.add('hidden');
+  if (errorBox) errorBox.classList.add('hidden');
+  if (successBox) successBox.classList.add('hidden');
   if (formWrap) formWrap.classList.remove('hidden');
 }
 
 function trackLastSubmitted() {
-  const last = window.__lastSubmittedInquiry;
-  const inlineRef = document.getElementById('inline-track-ref');
-  const inlineEmail = document.getElementById('inline-track-email');
-  if (inlineRef && inlineEmail && last && last.ref_id && last.email) {
-    inlineRef.value = last.ref_id;
-    inlineEmail.value = last.email;
-    performStatusLookup(last.ref_id, last.email, 'inline-tracker-result');
-    inlineRef.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const refInput = document.getElementById('inline-track-ref');
+  const emailInput = document.getElementById('inline-track-email');
+  const inlineTracker = document.getElementById('inline-tracker-form');
+  if (refInput && emailInput && inlineTracker && lastSubmitted.refId) {
+    refInput.value = lastSubmitted.refId;
+    emailInput.value = lastSubmitted.email;
+    inlineTracker.dispatchEvent(new Event('submit', { cancelable: true }));
     return;
   }
-  openTrackerModal();
+  if (typeof openTrackerModal === 'function') {
+    openTrackerModal(lastSubmitted.refId, lastSubmitted.email);
+  }
 }

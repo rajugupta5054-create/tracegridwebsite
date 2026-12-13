@@ -1,31 +1,37 @@
-// Services Page — Short Engagement Options
+// Services Page — Interactive Starting Guide Switcher
 
-const ENGAGEMENT_MODELS = [
+const SERVICE_SCENARIOS = [
   {
-    title: 'One-Time Project',
-    description: 'For a new website or custom software built from start to launch at an agreed price.',
-    points: [
-      'Clear scope & quote upfront',
-      'Preview links during build',
-      'Full source code handover',
+    tag: 'Custom Software Development',
+    title: 'Building software around a specific workflow',
+    summary:
+      'Best when spreadsheets, disconnected notes, or manual steps are slowing things down and you need software written specifically for how your work operates.',
+    steps: [
+      'Share the manual workflow or problem in everyday terms.',
+      'We outline the core screens, data structure, and scope.',
+      'Iterative builds let you test each part before final handover.',
     ],
   },
   {
-    title: 'Monthly Support',
-    description: 'For existing software or websites that need regular backups, fixes, and updates.',
-    points: [
-      'Fast bug & error fixes',
-      'Routine backups & updates',
-      'Monthly hours for small changes',
+    tag: 'Website Design & Development',
+    title: 'Launching or refreshing a website people trust',
+    summary:
+      'Best when you want a grounded, human-sounding website that works smoothly on phones and laptops, presents your work clearly, and connects inquiry forms reliably.',
+    steps: [
+      'Clarify pages needed, brand voice, and any real photos or assets available.',
+      'Design clear editorial layouts with readable typography and mobile responsiveness.',
+      'Verify routes, forms, SEO basics, and live deployment.',
     ],
   },
   {
-    title: 'Fixing Existing Code',
-    description: 'For older programs that need bug fixes, speed tuning, or new features added.',
-    points: [
-      'Honest code & database check',
-      'Targeted fixes without full rebuilds',
-      'Clean notes for future edits',
+    tag: 'Software Support & Maintenance',
+    title: 'Stabilizing and improving software already in place',
+    summary:
+      'Best when you already have an application or site running, but need bug fixes, layout cleanup, package updates, or small practical enhancements.',
+    steps: [
+      'Share what is failing or where you want improvements.',
+      'We inspect the existing repository and reproduce issues carefully.',
+      'Apply clean, targeted fixes without breaking working features.',
     ],
   },
 ];
@@ -35,24 +41,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const card = document.getElementById('engagement-card');
   if (!card || tabs.length === 0) return;
 
-  const renderModel = (index) => {
-    const m = ENGAGEMENT_MODELS[index];
-    if (!m) return;
+  const renderScenario = (index) => {
+    const item = SERVICE_SCENARIOS[index];
+    if (!item) return;
+
     card.innerHTML = `
-      <div class="grid md:grid-cols-12 gap-6 items-start">
-        <div class="md:col-span-7 space-y-2">
-          <h3 class="font-display text-xl font-bold text-[#0b1f3a]">${m.title}</h3>
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${m.description}</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#075985]">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#38bdf8] mr-1.5 align-middle"></span>${item.tag}
+          </span>
+          <h3 class="font-display text-2xl font-bold text-[#172b3a]">${item.title}</h3>
+          <p class="text-sm sm:text-base text-[#64748b] leading-relaxed">${item.summary}</p>
+          <div class="pt-2">
+            <a href="/contact" class="btn-studio-sky">Start This Conversation &rarr;</a>
+          </div>
         </div>
-        <div class="md:col-span-5 space-y-2 border-t md:border-t-0 md:border-l border-slate-200 pt-4 md:pt-0 md:pl-6">
-          ${m.points
+        <div class="lg:col-span-6 bg-[#f0f9ff] border border-[#dceaf3] rounded-[4px] p-5 sm:p-6 space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#075985]">Typical Flow</div>
+          ${item.steps
             .map(
-              (p) => `
-            <div class="flex items-start gap-2 text-sm text-slate-700">
-              <span class="text-[#0369a1] font-semibold">&ndash;</span>
-              <span>${p}</span>
-            </div>
-          `
+              (s, i) => `
+              <div class="flex items-start gap-3 text-sm text-[#172b3a]">
+                <span class="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-[#e0f2fe] text-[#075985] mt-0.5">0${i + 1}</span>
+                <span>${s}</span>
+              </div>
+            `
             )
             .join('')}
         </div>
@@ -62,11 +76,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      tabs.forEach((t) => t.classList.remove('active'));
-      tab.classList.add('active');
-      renderModel(Number(tab.dataset.model));
+      tabs.forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      renderScenario(Number(tab.dataset.model));
     });
   });
 
-  renderModel(0);
+  renderScenario(0);
 });

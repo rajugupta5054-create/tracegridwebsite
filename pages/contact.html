@@ -1,165 +1,195 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — TraceGrid Solutions</title>
+  <meta name="description" content="Start a conversation with TraceGrid Solutions regarding custom software development, website design, web applications, or ongoing maintenance." />
   <link rel="icon" type="image/png" href="/assets/tracegrid-logo-light.png" />
-  <meta name="description" content="Contact TraceGrid Solutions via form, email, phone, or WhatsApp, or check an existing request Reference ID." />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['DM Sans', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'DM Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
-<body data-page="contact" class="text-[#0b1f3a] antialiased selection:bg-[#0b1f3a]/15 selection:text-[#0b1f3a]">
-
+<body class="bg-[#ffffff] text-[#172b3a] antialiased selection:bg-[#e0f2fe] selection:text-[#075985]">
   <div id="site-header"></div>
 
-  <main>
-    <section class="pt-24 pb-6 sm:pt-28 sm:pb-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-xs text-slate-600 mb-2">
-          <a href="/" class="hover:underline">Home</a> / Contact
-        </p>
-        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#0b1f3a]">Get in touch</h1>
-        <p class="text-slate-700 mt-2 text-base sm:text-lg max-w-xl">
-          Tell us what you need. We reply within one business day.
-        </p>
+  <main id="main-content" class="pt-[84px] sm:pt-[92px] lg:pt-[96px]">
+    <!-- Editorial Header (White) -->
+    <section class="pt-14 pb-14 sm:pt-20 sm:pb-16 bg-[#ffffff] border-b border-[#dceaf3]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-[#f0f9ff] border border-[#dceaf3] text-xs font-semibold uppercase tracking-[0.16em] text-[#075985]">
+            <span class="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
+            <span>CONTACT &bull; START A CONVERSATION</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold text-[#172b3a] leading-tight">
+            Let's start with a conversation.
+          </h1>
+          <p class="text-base sm:text-lg text-[#075985] leading-relaxed">
+            Have a project in mind or need help with an existing application? Tell us a little about it.
+          </p>
+        </div>
       </div>
     </section>
 
-    <section class="py-4 sm:py-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-8 items-start">
-
-          <div class="lg:col-span-5 space-y-5">
-            <div class="studio-card rounded-xl p-5 space-y-3 text-sm">
-              <div>
-                <div class="text-xs text-slate-500">Email</div>
-                <a href="mailto:rajugupta5054@gmail.com" class="font-medium text-[#0b1f3a] hover:text-[#0369a1] break-all sm:break-normal">rajugupta5054@gmail.com</a>
-              </div>
-              <div class="border-t border-slate-100 pt-3">
-                <div class="text-xs text-slate-500">Phone</div>
-                <a href="tel:+918248389588" class="font-medium text-[#0b1f3a] hover:text-[#0369a1]">+91 82483 89588</a>
-              </div>
-              <div class="border-t border-slate-100 pt-3">
-                <div class="text-xs text-slate-500">WhatsApp</div>
-                <a href="https://wa.me/918248389588" target="_blank" rel="noopener noreferrer" class="font-medium text-[#0369a1] hover:underline">Chat on WhatsApp &rarr;</a>
-              </div>
-            </div>
-
-            <div class="studio-card rounded-xl p-5">
-              <h2 class="font-display text-base font-bold text-[#0b1f3a]">Check request status</h2>
-              <p class="text-slate-600 text-xs mt-1 mb-3.5">Enter your Reference ID and email.</p>
-
-              <form id="inline-tracker-form" class="space-y-3">
-                <input id="inline-track-ref" type="text" required placeholder="Reference ID (e.g. TG-2026-0001)" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] font-mono text-base sm:text-sm uppercase focus:outline-none focus:border-[#0b1f3a] focus:bg-white" />
-                <input id="inline-track-email" type="email" required placeholder="Email you used" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-[#0b1f3a] focus:bg-white" />
-                <button type="submit" class="w-full min-h-[44px] py-2.5 rounded-lg bg-slate-100 hover:bg-[#0b1f3a] hover:text-white text-[#0b1f3a] font-medium text-sm transition-colors cursor-pointer">
-                  Check Status
-                </button>
-              </form>
-              <div id="inline-tracker-result" class="hidden mt-4 p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm"></div>
-            </div>
-          </div>
-
+    <!-- Main Contact & Status Tracker Split (Ice Blue Background) -->
+    <section class="py-16 sm:py-20 bg-[#f0f9ff]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left: White Form Card & Inputs -->
           <div class="lg:col-span-7">
-            <div class="studio-card rounded-xl p-6 sm:p-7">
+            <div class="bg-[#ffffff] border border-[#dceaf3] rounded-[6px] p-6 sm:p-10">
               <div id="consultation-form-wrap">
-                <h2 class="font-display text-xl font-bold text-[#0b1f3a] mb-1">Send a message</h2>
-                <p class="text-slate-600 text-sm mb-5">You will get a Reference ID right after sending.</p>
+                <div class="pb-6 mb-6 border-b border-[#dceaf3]">
+                  <h2 class="font-display text-2xl font-bold text-[#075985]">Project Inquiry Form</h2>
+                  <p class="text-sm text-[#64748b] mt-1">
+                    Share what you are planning. Submitting generates a reference ID so you can check back anytime.
+                  </p>
+                </div>
 
-                <div id="form-error" class="hidden mb-4 px-4 py-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"></div>
-
-                <form id="consultation-form" class="space-y-4">
-                  <div class="grid sm:grid-cols-2 gap-4">
+                <form id="consultation-form" class="space-y-5" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label for="name" class="block text-xs font-medium text-slate-700 mb-1.5">Name *</label>
-                      <input id="name" type="text" required placeholder="Your name" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-[#0b1f3a] focus:bg-white" />
+                      <label for="name" class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#075985] mb-1.5">
+                        Full Name <span class="text-[#075985]">*</span>
+                      </label>
+                      <input id="name" name="name" type="text" required autocomplete="name" placeholder="Your full name" class="studio-input" />
                     </div>
+
                     <div>
-                      <label for="email" class="block text-xs font-medium text-slate-700 mb-1.5">Email *</label>
-                      <input id="email" type="email" required placeholder="you@company.com" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-[#0b1f3a] focus:bg-white" />
+                      <label for="email" class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#075985] mb-1.5">
+                        Email Address <span class="text-[#075985]">*</span>
+                      </label>
+                      <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="studio-input" />
                     </div>
                   </div>
-                  <div class="grid sm:grid-cols-2 gap-4">
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label for="phone" class="block text-xs font-medium text-slate-700 mb-1.5">Phone / WhatsApp</label>
-                      <input id="phone" type="tel" placeholder="+91 98765 43210" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-[#0b1f3a] focus:bg-white" />
+                      <label for="phone" class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#075985] mb-1.5">
+                        Phone Number <span class="font-normal normal-case text-[#64748b]">(optional)</span>
+                      </label>
+                      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 ..." class="studio-input" />
                     </div>
+
                     <div>
-                      <label for="company" class="block text-xs font-medium text-slate-700 mb-1.5">Business Name</label>
-                      <input id="company" type="text" placeholder="Optional" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-[#0b1f3a] focus:bg-white" />
-                    </div>
-                  </div>
-                  <div class="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label for="request_type" class="block text-xs font-medium text-slate-700 mb-1.5">Request Type</label>
-                      <select id="request_type" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-[#0b1f3a] focus:bg-white">
-                        <option value="New Project Consultation">New project or website</option>
-                        <option value="Existing Client Support">Support for existing software</option>
+                      <label for="focus" class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#075985] mb-1.5">
+                        Service Required <span class="text-[#075985]">*</span>
+                      </label>
+                      <select id="focus" name="focus" required class="studio-input cursor-pointer">
+                        <option value="Custom Software Development">Custom Software Development</option>
+                        <option value="Website Design">Website Design</option>
+                        <option value="Web Application Development">Web Application Development</option>
+                        <option value="Software Support &amp; Maintenance">Software Support &amp; Maintenance</option>
+                        <option value="Other">Other</option>
                       </select>
                     </div>
-                    <div>
-                      <label for="focus" class="block text-xs font-medium text-slate-700 mb-1.5">Service</label>
-                      <select id="focus" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-[#0b1f3a] focus:bg-white">
-                        <option>Custom software development</option>
-                        <option>Web-page designing</option>
-                        <option>Software support and maintenance for clients</option>
-                      </select>
-                    </div>
                   </div>
+
                   <div>
-                    <label for="details" class="block text-xs font-medium text-slate-700 mb-1.5">Your message</label>
-                    <textarea id="details" rows="4" placeholder="Tell us what you want to build or fix..." class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-[#0b1f3a] text-base sm:text-sm focus:outline-none focus:border-[#0b1f3a] focus:bg-white"></textarea>
+                    <label for="details" class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#075985] mb-1.5">
+                      Project Description
+                    </label>
+                    <textarea
+                      id="details"
+                      name="details"
+                      rows="5"
+                      placeholder="Tell us briefly what you want to build, fix, or improve, and any helpful timeline context."
+                      class="studio-input resize-y"
+                    ></textarea>
                   </div>
-                  <button type="submit" class="w-full min-h-[48px] py-3 rounded-lg bg-[#0b1f3a] hover:bg-[#14335e] text-white font-medium text-base sm:text-sm transition-colors cursor-pointer">
-                    Send Message
-                  </button>
+
+                  <div id="form-error" class="hidden p-4 rounded-[4px] bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] text-sm" role="alert"></div>
+
+                  <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <button id="submit-inquiry-btn" type="submit" class="btn-studio-sky cursor-pointer">
+                      Send Project Inquiry &rarr;
+                    </button>
+                    <p class="text-xs text-[#64748b]">
+                      By submitting, you agree to our
+                      <button type="button" onclick="openLegalModal('privacy')" class="underline decoration-[#38bdf8] decoration-2 underline-offset-4 font-medium text-[#075985] hover:bg-[#e0f2fe] px-1 rounded cursor-pointer">Privacy Policy</button>.
+                    </p>
+                  </div>
                 </form>
               </div>
 
-              <div id="consultation-success" class="hidden text-center py-8 space-y-4">
-                <h3 class="font-display text-2xl font-bold text-[#0b1f3a]">Message sent</h3>
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm">
-                  <span class="text-slate-600">Reference ID:</span>
-                  <strong id="success-ref-id" class="font-mono text-[#0b1f3a]">TG-2026-0001</strong>
+              <!-- Success State (Shown strictly after genuine HTTP 201 response) -->
+              <div id="consultation-success" class="hidden space-y-6 py-4" role="status" aria-live="polite">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-[#e0f2fe] text-[#075985] text-xs font-semibold uppercase tracking-wider">
+                  Inquiry Recorded
                 </div>
-                <p class="text-slate-600 text-sm max-w-sm mx-auto">
-                  Save this ID to check your request status anytime. We will reply within a day.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
-                  <button type="button" onclick="trackLastSubmitted()" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0b1f3a] hover:bg-[#14335e] text-white text-xs font-medium cursor-pointer">
-                    Check Status
-                  </button>
-                  <button type="button" onclick="resetConsultationForm()" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0b1f3a] text-xs font-medium cursor-pointer">
-                    Send Another
-                  </button>
+                <div class="space-y-2">
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#172b3a]">Thank you for reaching out.</h2>
+                  <p class="text-sm sm:text-base text-[#64748b] leading-relaxed">
+                    Your project note has been saved. Keep your reference ID below so you can look up your request status anytime.
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-[4px] bg-[#f0f9ff] border border-[#dceaf3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs uppercase tracking-[0.12em] text-[#64748b]">Reference ID</div>
+                    <div id="success-ref-id" class="font-mono text-xl font-bold text-[#172b3a] mt-0.5">&mdash;</div>
+                  </div>
+                  <div class="text-xs font-semibold px-3 py-1.5 rounded-[4px] bg-[#075985] text-[#ffffff] self-start sm:self-center">
+                    Status: <span id="success-status">Received</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button type="button" onclick="trackLastSubmitted()" class="btn-studio-sky cursor-pointer">Check Status Now</button>
+                  <button type="button" onclick="resetConsultationForm()" class="btn-studio-outline cursor-pointer">Send Another Inquiry</button>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="mt-10 pt-6 border-t border-[#0b1f3a]/12 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <a href="/about" class="text-sm text-slate-700 hover:text-[#0b1f3a]">&larr; Back to About</a>
-          <a href="/" class="text-sm font-medium text-[#0369a1] hover:underline">Home &rarr;</a>
+          <!-- Right: Deep Blue Overview & Live Tracker -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="p-6 sm:p-8 rounded-[6px] bg-[#075985] text-[#ffffff] space-y-5">
+              <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#e0f2fe]">What Happens Next</div>
+              <ol class="space-y-4 text-sm">
+                <li class="border-l-2 border-[#38bdf8] pl-4">
+                  <div class="font-semibold text-white">1. Immediate Reference ID</div>
+                  <p class="text-xs text-[#e0f2fe] mt-1">Once your note saves cleanly on our server, you receive a unique reference ID right away.</p>
+                </li>
+                <li class="border-l-2 border-[#e0f2fe]/50 pl-4">
+                  <div class="font-semibold text-white">2. Requirement Review</div>
+                  <p class="text-xs text-[#e0f2fe] mt-1">We review your project scope carefully without automated sales follow-ups.</p>
+                </li>
+                <li class="border-l-2 border-[#e0f2fe]/50 pl-4">
+                  <div class="font-semibold text-white">3. Practical Next Steps</div>
+                  <p class="text-xs text-[#e0f2fe] mt-1">We get back to ask helpful clarifying questions and outline realistic build options.</p>
+                </li>
+              </ol>
+
+              <div class="pt-4 border-t border-[#e0f2fe]/25 text-xs text-[#e0f2fe] flex items-center justify-between gap-2">
+                <span>Udyam Micro Enterprise</span>
+                <span class="font-mono text-[#ffffff]">UDYAM-TN-28-0238013</span>
+              </div>
+            </div>
+
+            <!-- Live Inline Request Tracker -->
+            <div class="p-6 sm:p-8 rounded-[6px] bg-[#ffffff] border border-[#dceaf3] space-y-4">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#075985]">Already Submitted?</div>
+                <h2 class="font-display text-xl font-bold text-[#172b3a] mt-1">Track Inquiry Status</h2>
+              </div>
+              <form id="inline-tracker-form" class="space-y-3">
+                <div>
+                  <label for="inline-track-ref" class="sr-only">Reference ID</label>
+                  <input id="inline-track-ref" type="text" required placeholder="Reference ID (e.g. TG-2026-0001)" class="studio-input font-mono text-sm" />
+                </div>
+                <div>
+                  <label for="inline-track-email" class="sr-only">Email Address</label>
+                  <input id="inline-track-email" type="email" required placeholder="Email used on inquiry" class="studio-input text-sm" />
+                </div>
+                <button type="submit" class="btn-studio-navy w-full cursor-pointer">Look Up Request</button>
+              </form>
+              <div id="inline-tracker-result" class="hidden p-4 rounded-[4px] text-sm"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

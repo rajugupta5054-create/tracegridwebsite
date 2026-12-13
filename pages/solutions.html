@@ -1,134 +1,347 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What We Build — TraceGrid Solutions</title>
+  <title>Our Work — TraceGrid Solutions</title>
+  <meta name="description" content="Explore studio software projects and initiatives built by TraceGrid Solutions: TraceForge, Project SANKET, and GeoTrace." />
   <link rel="icon" type="image/png" href="/assets/tracegrid-logo-light.png" />
-  <meta name="description" content="Examples of custom business software, company websites, and software maintenance from TraceGrid Solutions." />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['DM Sans', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'DM Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
-<body data-page="solutions" class="text-[#0b1f3a] antialiased selection:bg-[#0b1f3a]/15 selection:text-[#0b1f3a]">
-
+<body class="bg-[#ffffff] text-[#172b3a] antialiased selection:bg-[#dff3fc] selection:text-[#172b3a]">
   <div id="site-header"></div>
 
-  <main>
-    <section class="pt-24 pb-6 sm:pt-28 sm:pb-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-xs text-slate-600 mb-2">
-          <a href="/" class="hover:underline">Home</a> / What We Build
-        </p>
-        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#0b1f3a]">What we build</h1>
-        <p class="text-slate-700 mt-2 text-base sm:text-lg max-w-xl">
-          Common programs and websites we build and look after for clients.
-        </p>
+  <main id="main-content" class="pt-[84px] sm:pt-[92px] lg:pt-[96px]">
+    <!-- Editorial Our Work Header -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-20 bg-[#ffffff] border-b border-[#e5edf2]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#64748b]">
+              <span class="w-2 h-2 rounded-full bg-[#8ecfef]"></span>
+              <span>OUR WORK &bull; STUDIO PROJECTS</span>
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold text-[#172b3a] leading-tight">
+              Projects shaped by real problems.
+            </h1>
+            <p class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl">
+              Alongside client software and website work, we develop internal platforms and community-focused prototypes. Below is an honest look at what each project addresses and where it stands today.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 border-l-2 border-[#8ecfef] pl-5 space-y-2 text-sm">
+            <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748b]">Jump to Project</div>
+            <div class="flex flex-col gap-1.5">
+              <a href="#traceforge" class="font-semibold text-[#172b3a] hover:underline decoration-[#8ecfef] decoration-2 underline-offset-4">01. TraceForge &rarr;</a>
+              <a href="#project-sanket" class="font-semibold text-[#172b3a] hover:underline decoration-[#8ecfef] decoration-2 underline-offset-4">02. Project SANKET &rarr;</a>
+              <a href="#geotrace" class="font-semibold text-[#172b3a] hover:underline decoration-[#8ecfef] decoration-2 underline-offset-4">03. GeoTrace &rarr;</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="py-4 sm:py-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-3 gap-6">
+    <!-- Project 01: TRACEFORGE (Asymmetric Split on Soft White) -->
+    <section id="traceforge" class="py-20 sm:py-24 bg-[#f8fafc] border-b border-[#e5edf2]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start" data-reveal>
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <span class="font-mono font-semibold text-[#64748b]">PROJECT 01</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-[#dff3fc] text-[#172b3a] font-semibold">Studio R&amp;D Prototype</span>
+            </div>
 
-          <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
             <div>
-              <h2 class="font-display text-lg font-bold text-[#0b1f3a] mb-2">
-                Billing, Stock &amp; Office Tools
-              </h2>
-              <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                One clean web tool for orders, invoices, and stock instead of scattered spreadsheets.
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#172b3a]">TraceForge</h2>
+              <p class="text-lg text-[#172b3a] font-medium mt-1">
+                Blockchain-enabled Digital Thread Traceability Platform.
               </p>
-              <ul class="space-y-1.5 text-xs text-slate-600 mb-5 border-t border-slate-200 pt-3.5">
-                <li>&ndash; Staff &amp; owner logins</li>
-                <li>&ndash; PDF invoices &amp; Excel exports</li>
-                <li>&ndash; Daily backups</li>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 text-sm">
+              <div class="space-y-2">
+                <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748b]">Overview</h3>
+                <p class="text-[#475569] leading-relaxed">
+                  TraceForge explores how lifecycle checkpoints&mdash;from component origin to inspection and transfer&mdash;can be tied into a single verifiable digital thread.
+                </p>
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748b]">Problem Addressed</h3>
+                <p class="text-[#475569] leading-relaxed">
+                  Manual handoff logs and isolated spreadsheets leave gaps when teams need to verify where an item came from or confirm records were not silently altered later.
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748b]">Key Features</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#334155]">
+                <li class="flex items-start gap-2"><span class="text-[#8ecfef] font-bold">&bull;</span> Chronological lifecycle event logging</li>
+                <li class="flex items-start gap-2"><span class="text-[#8ecfef] font-bold">&bull;</span> Cryptographic integrity hash checks</li>
+                <li class="flex items-start gap-2"><span class="text-[#8ecfef] font-bold">&bull;</span> Clean audit trail query views</li>
+                <li class="flex items-start gap-2"><span class="text-[#8ecfef] font-bold">&bull;</span> Structured batch &amp; asset identifiers</li>
               </ul>
             </div>
-            <button onclick="openBlueprint(0)" class="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-[#0b1f3a] hover:text-white text-[#0b1f3a] font-medium text-sm transition-colors cursor-pointer">
-              Details &rarr;
-            </button>
-          </div>
 
-          <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
-            <div>
-              <h2 class="font-display text-lg font-bold text-[#0b1f3a] mb-2">
-                Websites &amp; Client Portals
-              </h2>
-              <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                Fast websites built for phones and laptops, with optional client login areas.
-              </p>
-              <ul class="space-y-1.5 text-xs text-slate-600 mb-5 border-t border-slate-200 pt-3.5">
-                <li>&ndash; Mobile &amp; laptop friendly</li>
-                <li>&ndash; Contact &amp; WhatsApp links</li>
-                <li>&ndash; Request status tracking</li>
-              </ul>
+            <div class="pt-4 border-t border-[#e5edf2] flex flex-wrap items-center gap-3">
+              <button type="button" onclick="openProjectModal(0)" class="btn-studio-sky cursor-pointer">
+                View Project Details
+              </button>
+              <a href="/contact" class="btn-studio-outline">Discuss Traceability Needs</a>
             </div>
-            <button onclick="openBlueprint(1)" class="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-[#0b1f3a] hover:text-white text-[#0b1f3a] font-medium text-sm transition-colors cursor-pointer">
-              Details &rarr;
-            </button>
           </div>
 
-          <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
-            <div>
-              <h2 class="font-display text-lg font-bold text-[#0b1f3a] mb-2">
-                Software Fixes &amp; Care
-              </h2>
-              <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                Fixing bugs, speeding up slow pages, and keeping existing software updated.
-              </p>
-              <ul class="space-y-1.5 text-xs text-slate-600 mb-5 border-t border-slate-200 pt-3.5">
-                <li>&ndash; Code &amp; database checkup</li>
-                <li>&ndash; Bug &amp; speed fixes</li>
-                <li>&ndash; Monthly support</li>
-              </ul>
+          <!-- Text-Based Architectural Dossier (No Fabricated Screenshot) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-[6px] bg-[#ffffff] border border-[#e5edf2] overflow-hidden">
+              <div class="px-6 py-3.5 bg-[#172b3a] text-[#ffffff] flex items-center justify-between text-xs font-mono">
+                <span class="text-[#dff3fc]">TEXT-BASED PROJECT SPEC</span>
+                <span class="text-[#8ecfef]">TRACEFORGE</span>
+              </div>
+
+              <div class="p-6 sm:p-7 space-y-6">
+                <div class="space-y-3 text-xs font-mono">
+                  <div class="p-3.5 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] space-y-1">
+                    <div class="text-[#172b3a] font-semibold">CHECKPOINT 01 &middot; ORIGIN RECORD</div>
+                    <div class="text-[#475569]">Register lot metadata, timestamp, and handling actor.</div>
+                  </div>
+                  <div class="p-3.5 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] space-y-1">
+                    <div class="text-[#172b3a] font-semibold">CHECKPOINT 02 &middot; LEDGER ANCHOR</div>
+                    <div class="text-[#475569]">Generate deterministic digest and chain to prior state.</div>
+                  </div>
+                  <div class="p-3.5 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] space-y-1">
+                    <div class="text-[#172b3a] font-semibold">CHECKPOINT 03 &middot; AUDIT INSPECTION</div>
+                    <div class="text-[#475569]">Verify continuity without relying on mutable manual tables.</div>
+                  </div>
+                </div>
+
+                <div class="space-y-2 pt-3 border-t border-[#e5edf2]">
+                  <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748b]">Technology Stack</div>
+                  <div class="flex flex-wrap gap-2 text-xs">
+                    <span class="px-2.5 py-1 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] text-[#172b3a]">Distributed Ledger</span>
+                    <span class="px-2.5 py-1 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] text-[#172b3a]">Python Services</span>
+                    <span class="px-2.5 py-1 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] text-[#172b3a]">REST APIs</span>
+                    <span class="px-2.5 py-1 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] text-[#172b3a]">Web Interface</span>
+                  </div>
+                </div>
+
+                <div class="text-xs text-[#64748b] flex items-center justify-between pt-1">
+                  <span>Development Status</span>
+                  <span class="font-semibold text-[#172b3a]">Studio R&amp;D / Active Prototype</span>
+                </div>
+              </div>
             </div>
-            <button onclick="openBlueprint(2)" class="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-[#0b1f3a] hover:text-white text-[#0b1f3a] font-medium text-sm transition-colors cursor-pointer">
-              Details &rarr;
-            </button>
           </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Project 02: PROJECT SANKET (Crisp White Two-Tier Dossier) -->
+    <section id="project-sanket" class="py-20 sm:py-24 bg-[#ffffff] border-b border-[#e5edf2]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-12" data-reveal>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#e5edf2] items-end">
+          <div class="lg:col-span-6 space-y-3">
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <span class="font-mono font-semibold text-[#64748b]">PROJECT 02</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-[#dff3fc] text-[#172b3a] font-semibold">Research &amp; Prototype Stage</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#172b3a]">Project SANKET</h2>
+            <p class="text-lg font-medium text-[#64748b]">
+              AI-assisted multilingual investigative interview analysis platform.
+            </p>
+          </div>
+          <div class="lg:col-span-6 text-sm sm:text-base text-[#475569] leading-relaxed">
+            <strong class="text-[#172b3a]">Overview:</strong> Project SANKET is designed to help reviewers organize, transcribe, and inspect recorded interviews across multiple languages in one structured workspace&mdash;assisting human review rather than replacing human judgment.
+          </div>
         </div>
 
-        <div class="mt-10 pt-6 border-t border-[#0b1f3a]/12 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <a href="/services" class="text-sm text-slate-700 hover:text-[#0b1f3a]">&larr; Back to Services</a>
-          <a href="/about" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0b1f3a] hover:bg-[#14335e] text-white text-sm font-medium transition-colors">
-            About Us &rarr;
-          </a>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7 space-y-8">
+            <div class="p-6 rounded-[6px] bg-[#f8fafc] border border-[#e5edf2] border-l-4 border-l-[#8ecfef] space-y-2">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748b]">Problem Being Addressed</h3>
+              <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+                Long investigative or field interviews recorded in regional languages often sit as hours of unindexed audio, making cross-checking statements and timelines slow and error-prone.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748b]">Key Features</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-[4px] bg-[#ffffff] border border-[#e5edf2]">
+                  <div class="font-semibold text-[#172b3a]">Multilingual Transcription</div>
+                  <p class="text-[#475569] mt-1">Structured speech-to-text alignment preserving speaker turns and timestamps.</p>
+                </div>
+                <div class="p-4 rounded-[4px] bg-[#ffffff] border border-[#e5edf2]">
+                  <div class="font-semibold text-[#172b3a]">Cross-Statement Indexing</div>
+                  <p class="text-[#475569] mt-1">Topic tagging and chronological comparison across separate interview clips.</p>
+                </div>
+                <div class="p-4 rounded-[4px] bg-[#ffffff] border border-[#e5edf2]">
+                  <div class="font-semibold text-[#172b3a]">Human-Verified Review Notes</div>
+                  <p class="text-[#475569] mt-1">Analyst annotations linked directly back to exact audio timestamps.</p>
+                </div>
+                <div class="p-4 rounded-[4px] bg-[#ffffff] border border-[#e5edf2]">
+                  <div class="font-semibold text-[#172b3a]">Structured Case Export</div>
+                  <p class="text-[#475569] mt-1">Clean summary sheets formatted for offline documentation and review.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" onclick="openProjectModal(1)" class="btn-studio-sky cursor-pointer">
+                View Project Details
+              </button>
+              <a href="/contact" class="btn-studio-outline">Inquire About Similar Work</a>
+            </div>
+          </div>
+
+          <!-- Text-Based Processing Pipeline Brief -->
+          <div class="lg:col-span-5 bg-[#f8fafc] border border-[#e5edf2] rounded-[6px] p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between text-xs font-mono border-b border-[#e5edf2] pb-3">
+              <span class="text-[#64748b]">WORKFLOW OUTLINE</span>
+              <span class="font-semibold text-[#172b3a]">SANKET</span>
+            </div>
+
+            <ol class="space-y-4 text-sm">
+              <li class="border-l-2 border-[#8ecfef] pl-4">
+                <div class="font-semibold text-[#172b3a]">1. Intake &amp; Language Handling</div>
+                <p class="text-xs text-[#475569] mt-0.5">Prepare multilingual interview recordings and session metadata.</p>
+              </li>
+              <li class="border-l-2 border-[#172b3a] pl-4">
+                <div class="font-semibold text-[#172b3a]">2. Assisted Segment Breakdown</div>
+                <p class="text-xs text-[#475569] mt-0.5">Generate time-coded drafts and normalized working transcripts.</p>
+              </li>
+              <li class="border-l-2 border-[#172b3a] pl-4">
+                <div class="font-semibold text-[#172b3a]">3. Reviewer Verification</div>
+                <p class="text-xs text-[#475569] mt-0.5">Reviewers verify every insight against source timestamps before export.</p>
+              </li>
+            </ol>
+
+            <div class="pt-3 border-t border-[#e5edf2] space-y-2">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748b]">Technology Stack</div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-[4px] bg-[#ffffff] border border-[#e5edf2] text-[#172b3a]">Python</span>
+                <span class="px-2.5 py-1 rounded-[4px] bg-[#ffffff] border border-[#e5edf2] text-[#172b3a]">Speech / NLP Tooling</span>
+                <span class="px-2.5 py-1 rounded-[4px] bg-[#ffffff] border border-[#e5edf2] text-[#172b3a]">Searchable Web UI</span>
+                <span class="px-2.5 py-1 rounded-[4px] bg-[#ffffff] border border-[#e5edf2] text-[#172b3a]">Case Indexing</span>
+              </div>
+            </div>
+
+            <div class="text-xs text-[#64748b] flex items-center justify-between pt-1">
+              <span>Development Status</span>
+              <span class="font-semibold text-[#172b3a]">Active Research Prototype</span>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Project 03: GEOTRACE (Inverted Editorial Brief on Soft White) -->
+    <section id="geotrace" class="py-20 sm:py-24 bg-[#f8fafc] border-b border-[#e5edf2]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start" data-reveal>
+          <!-- Left Visual Text Composition -->
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="bg-[#ffffff] border border-[#e5edf2] border-t-4 border-t-[#8ecfef] rounded-[6px] p-6 sm:p-7 space-y-6">
+              <div class="flex items-center justify-between text-xs font-mono border-b border-[#e5edf2] pb-3">
+                <span class="text-[#64748b]">INITIATIVE BRIEF</span>
+                <span class="text-[#172b3a] font-semibold">GEOTRACE</span>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="p-3.5 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2]">
+                  <div class="font-mono text-[11px] font-semibold text-[#172b3a]">FOCUS 01</div>
+                  <div class="font-semibold text-[#172b3a] mt-0.5">Clear Local Context</div>
+                  <p class="text-xs text-[#475569] mt-1">Organizing neighborhood observations around actual map coordinates instead of scattered chat threads.</p>
+                </div>
+                <div class="p-3.5 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2]">
+                  <div class="font-mono text-[11px] font-semibold text-[#172b3a]">FOCUS 02</div>
+                  <div class="font-semibold text-[#172b3a] mt-0.5">Accessible Mobile Entry</div>
+                  <p class="text-xs text-[#475569] mt-1">Simple interface designed for quick phone access in low-friction community participation.</p>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-[#e5edf2]">
+                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748b]">Technology Stack</div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <span class="px-2.5 py-1 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] text-[#172b3a]">Geospatial Web Mapping</span>
+                  <span class="px-2.5 py-1 rounded-[4px] bg-[#f8fafc] border border-[#e5edf2] text-[#172b3a]">HTML5 / JavaScript</span>
+                  <span class="px-2.5 py-1 rounded-[4px] border border-[#e5edf2] bg-[#f8fafc] text-[#172b3a]">Location Services</span>
+                </div>
+              </div>
+
+              <div class="text-xs text-[#64748b] flex items-center justify-between pt-1">
+                <span>Development Status</span>
+                <span class="font-semibold text-[#172b3a]">Concept &amp; Community Prototype</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Narrative -->
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <span class="font-mono font-semibold text-[#64748b]">PROJECT 03</span>
+              <span class="px-2.5 py-1 rounded-[4px] bg-[#dff3fc] text-[#172b3a] font-semibold">Community Initiative</span>
+            </div>
+
+            <div>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#172b3a]">GeoTrace</h2>
+              <p class="text-lg font-medium text-[#64748b] mt-1">
+                Community awareness and location-awareness initiative.
+              </p>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base text-[#475569] leading-relaxed">
+              <p>
+                <strong class="text-[#172b3a]">Overview:</strong> GeoTrace is a civic-minded software initiative centered on helping local communities document, view, and stay aware of location-specific conditions in their surroundings.
+              </p>
+              <p>
+                <strong class="text-[#172b3a]">Problem Being Addressed:</strong> Local civic and neighborhood information is frequently buried in unorganized messages without clear spatial context, making shared awareness harder than it needs to be.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748b]">Key Features</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#334155]">
+                <li class="flex items-start gap-2"><span class="font-bold text-[#8ecfef]">&bull;</span> Interactive location-pinned awareness view</li>
+                <li class="flex items-start gap-2"><span class="font-bold text-[#8ecfef]">&bull;</span> Lightweight mobile submission flow</li>
+                <li class="flex items-start gap-2"><span class="font-bold text-[#8ecfef]">&bull;</span> Categorized local issue visibility</li>
+                <li class="flex items-start gap-2"><span class="font-bold text-[#8ecfef]">&bull;</span> Low-bandwidth friendly page structure</li>
+              </ul>
+            </div>
+
+            <div class="pt-3 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="openProjectModal(2)" class="btn-studio-sky cursor-pointer">
+                View Project Details
+              </button>
+              <a href="/contact" class="btn-studio-outline">Collaborate on GeoTrace</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Closing CTA -->
+    <section class="py-16 sm:py-20 bg-[#ffffff]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#172b3a]">Planning software tailored to your own workflow?</h2>
+          <p class="text-sm sm:text-base text-[#475569]">Tell us what problem you want to solve and we will talk through realistic ways to build it.</p>
+        </div>
+        <a href="/contact" class="btn-studio-sky shrink-0">Start a Conversation &rarr;</a>
       </div>
     </section>
   </main>
 
-  <div id="site-footer"></div>
-
-  <div id="blueprint-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#0b1f3a]/50 backdrop-blur-sm">
-    <div class="relative w-full max-w-2xl rounded-xl bg-white border border-slate-200 p-5 sm:p-7 shadow-xl max-h-[92dvh] overflow-y-auto">
-      <button onclick="closeBlueprintModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-[#0b1f3a] cursor-pointer" aria-label="Close modal">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-      <div id="blueprint-modal-content" class="space-y-4"></div>
-    </div>
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-[70] items-center justify-center p-4 bg-[#172b3a]/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div id="project-modal-content" class="bg-[#ffffff] text-[#172b3a] rounded-[6px] max-w-2xl w-full p-6 sm:p-8 max-h-[88vh] overflow-y-auto space-y-5 shadow-2xl border border-[#e5edf2]"></div>
   </div>
+
+  <div id="site-footer"></div>
 
   <script src="/static/js/layout.js"></script>
   <script src="/static/js/solutions.js"></script>
