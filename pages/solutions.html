@@ -1,19 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solution Architectures | TraceGrid Solutions</title>
+  <title>What We Build — TraceGrid Solutions</title>
   <link rel="icon" type="image/png" href="/assets/tracegrid-logo-light.png" />
-  <meta name="description"
-    content="Explore production software architectures engineered by TraceGrid Solutions: operations suites, SaaS portals, and legacy system modernization." />
+  <meta name="description" content="Practical examples of custom business software, company websites, and software maintenance from TraceGrid Solutions." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -21,8 +17,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'DM Sans', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           }
         }
@@ -31,110 +27,94 @@
   </script>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
-
-<body data-page="solutions" class="text-[#0b1f3a] antialiased selection:bg-[#83d7ea]/45 selection:text-[#0b1f3a]">
+<body data-page="solutions" class="text-[#0b1f3a] antialiased selection:bg-[#0b1f3a]/15 selection:text-[#0b1f3a]">
 
   <div id="site-header"></div>
 
   <main>
     <!-- PAGE HEADER -->
-    <section class="relative pt-24 pb-10 sm:pt-28 sm:pb-12 hero-canvas overflow-hidden">
-      <div class="absolute inset-0 ambient-aqua pointer-events-none"></div>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-xs font-mono text-slate-500 mb-3">
-          <a href="/" class="hover:text-[#0b1f3a]">Home</a> <span class="mx-1.5">/</span> <span class="text-[#0284c7] font-semibold">Solutions</span>
-        </div>
-        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0b1f3a]">
-          Production Systems We <span class="text-brand-gradient">Architect</span>
+    <section class="pt-24 pb-8 sm:pt-28 sm:pb-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-xs text-slate-600 mb-2">
+          <a href="/" class="hover:underline">Home</a> / What We Build
+        </p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#0b1f3a]">
+          Practical software examples
         </h1>
-        <p class="text-slate-600 mt-3 text-base sm:text-lg max-w-2xl">
-          Explore our foundational system architectures, each tailored to your organization's security, compliance, and
-          workflow requirements.
+        <p class="text-slate-700 mt-2.5 text-base sm:text-lg max-w-2xl">
+          Here are the kinds of programs and websites we most often build and look after for clients.
         </p>
       </div>
     </section>
 
-    <!-- SOLUTION ARCHITECTURES -->
-    <section class="py-12 sm:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- EXAMPLES GRID -->
+    <section class="py-6 sm:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-3 gap-6">
-          <!-- Solution 1 -->
-          <div class="exec-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal border-t-4 border-t-[#83d7ea]">
+
+          <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
             <div>
-              <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider aqua-pill">Enterprise Operations</span>
-              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mt-3 mb-3">
-                Operations &amp; Billing Management Suite
+              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mb-2.5">
+                Billing, Stock &amp; Office Workflow Software
               </h2>
               <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                Centralize order tracking, invoicing, inventory control, and executive reporting into a single
-                role-based web platform—eliminating fragmented spreadsheets.
+                Replace messy spreadsheets with one simple web system for daily orders, invoices, stock alerts, and management reports.
               </p>
-
-              <!-- Mini 3-Layer Stack Preview -->
-              <div class="space-y-1.5 mb-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">UI</span><span class="font-semibold text-[#0b1f3a]">React / Next.js Workspace</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">API</span><span class="font-semibold text-[#0b1f3a]">Python / Node.js Services</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">DATA</span><span class="font-semibold text-[#0b1f3a]">PostgreSQL + Snapshots</span></div>
-              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600 mb-6 border-t border-slate-200 pt-4">
+                <li>&ndash; Staff &amp; manager logins</li>
+                <li>&ndash; Invoice PDF &amp; Excel exports</li>
+                <li>&ndash; Daily database backups</li>
+              </ul>
             </div>
-            <button onclick="openBlueprint(0)" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white font-semibold text-sm transition-all cursor-pointer">
-              View Architecture Details &rarr;
+            <button onclick="openBlueprint(0)" class="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-[#0b1f3a] hover:text-white text-[#0b1f3a] font-medium text-sm transition-colors cursor-pointer">
+              See how it works &rarr;
             </button>
           </div>
 
-          <!-- Solution 2 -->
-          <div class="exec-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal border-t-4 border-t-[#0284c7]">
+          <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
             <div>
-              <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider aqua-pill">Digital Products</span>
-              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mt-3 mb-3">
-                Customer Portal &amp; SaaS Platform
+              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mb-2.5">
+                Company Websites &amp; Customer Portals
               </h2>
               <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                Launch secure, multi-tenant web applications with role-based access, payment gateway integration,
-                real-time notifications, and responsive mobile UX.
+                Clean, fast websites that showcase your business clearly on phones and laptops, with optional login areas for customers.
               </p>
-
-              <div class="space-y-1.5 mb-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">UI</span><span class="font-semibold text-[#0b1f3a]">TypeScript + Tailwind UX</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">AUTH</span><span class="font-semibold text-[#0b1f3a]">RBAC + Payment Webhooks</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">HOST</span><span class="font-semibold text-[#0b1f3a]">SSL Cloud Infrastructure</span></div>
-              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600 mb-6 border-t border-slate-200 pt-4">
+                <li>&ndash; Mobile &amp; laptop responsive</li>
+                <li>&ndash; Inquiry forms &amp; WhatsApp links</li>
+                <li>&ndash; Live request status tracking</li>
+              </ul>
             </div>
-            <button onclick="openBlueprint(1)" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white font-semibold text-sm transition-all cursor-pointer">
-              View Architecture Details &rarr;
+            <button onclick="openBlueprint(1)" class="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-[#0b1f3a] hover:text-white text-[#0b1f3a] font-medium text-sm transition-colors cursor-pointer">
+              See how it works &rarr;
             </button>
           </div>
 
-          <!-- Solution 3 -->
-          <div class="exec-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal border-t-4 border-t-[#83d7ea]">
+          <div class="studio-card rounded-xl p-6 flex flex-col justify-between">
             <div>
-              <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider aqua-pill">Modernization</span>
-              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mt-3 mb-3">
-                Legacy Stabilization &amp; Maintenance
+              <h2 class="font-display text-xl font-bold text-[#0b1f3a] mb-2.5">
+                Fixing &amp; Maintaining Existing Software
               </h2>
               <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                Take over and stabilize existing applications—resolving critical defects, optimizing slow database
-                queries, and establishing automated backup pipelines.
+                Stepping in to fix bugs, speed up slow pages, and add updates to software or websites you already own.
               </p>
-
-              <div class="space-y-1.5 mb-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">AUDIT</span><span class="font-semibold text-[#0b1f3a]">Code &amp; Security Review</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">TUNE</span><span class="font-semibold text-[#0b1f3a]">SQL Indexing &amp; Patching</span></div>
-                <div class="flex items-center justify-between"><span class="text-slate-500 font-mono">SLA</span><span class="font-semibold text-[#0b1f3a]">CI/CD &amp; Managed Backups</span></div>
-              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600 mb-6 border-t border-slate-200 pt-4">
+                <li>&ndash; Code &amp; database checkup</li>
+                <li>&ndash; Targeted bug &amp; speed fixes</li>
+                <li>&ndash; Monthly support &amp; backups</li>
+              </ul>
             </div>
-            <button onclick="openBlueprint(2)" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white font-semibold text-sm transition-all cursor-pointer">
-              View Architecture Details &rarr;
+            <button onclick="openBlueprint(2)" class="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-[#0b1f3a] hover:text-white text-[#0b1f3a] font-medium text-sm transition-colors cursor-pointer">
+              See how it works &rarr;
             </button>
           </div>
+
         </div>
 
-        <!-- Bottom Page Nav -->
-        <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <a href="/services" class="text-sm font-medium text-slate-600 hover:text-[#0b1f3a] transition-colors">&larr; Back to Services</a>
-          <a href="/about" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0b1f3a] hover:bg-[#123058] text-white text-sm font-semibold transition-all shadow-md">
-            <span>Next: About Us &amp; FAQ</span>
-            <span class="text-[#83d7ea]">&rarr;</span>
+        <div class="mt-10 pt-6 border-t border-[#0b1f3a]/12 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <a href="/services" class="text-sm text-slate-700 hover:text-[#0b1f3a]">&larr; Back to Services</a>
+          <a href="/about" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0b1f3a] hover:bg-[#14335e] text-white text-sm font-medium transition-colors">
+            About TraceGrid &rarr;
           </a>
         </div>
       </div>
@@ -143,20 +123,19 @@
 
   <div id="site-footer"></div>
 
-  <!-- SOLUTION ARCHITECTURE MODAL -->
-  <div id="blueprint-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#0b1f3a]/60 backdrop-blur-sm">
-    <div class="relative w-full max-w-2xl rounded-2xl bg-white border border-slate-200 p-5 sm:p-8 shadow-2xl max-h-[92dvh] overflow-y-auto">
+  <!-- DETAILS MODAL -->
+  <div id="blueprint-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#0b1f3a]/50 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-xl bg-white border border-slate-200 p-5 sm:p-7 shadow-xl max-h-[92dvh] overflow-y-auto">
       <button onclick="closeBlueprintModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-[#0b1f3a] cursor-pointer" aria-label="Close modal">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
-      <div id="blueprint-modal-content" class="space-y-5"></div>
+      <div id="blueprint-modal-content" class="space-y-4"></div>
     </div>
   </div>
 
   <script src="/static/js/layout.js"></script>
   <script src="/static/js/solutions.js"></script>
 </body>
-
 </html>

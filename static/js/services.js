@@ -1,64 +1,60 @@
-// Services Page — Engagement Model Switcher
+// Services Page — Plain-English Engagement Options
 
 const ENGAGEMENT_MODELS = [
   {
-    badge: 'New Platforms & Applications',
-    title: 'Project Delivery',
+    title: 'One-Time Project Build',
     description:
-      'Ideal when you have a defined software application, portal, or corporate website to take from concept to production with predictable milestones and budget.',
-    highlights: [
-      'Upfront requirements discovery & system architecture',
-      'Milestone-driven delivery with weekly stakeholder demos',
-      'Full source code ownership & production deployment',
+      'Best when you need a new website, internal tool, or custom software built from scratch with a clear scope, agreed timeline, and fixed milestones.',
+    points: [
+      'Written scope & price before work begins',
+      'Regular preview links to test features early',
+      'Full source code & deployment handed over to you',
     ],
   },
   {
-    badge: 'Ongoing Operations & Care',
-    title: 'Managed Support Retainer',
+    title: 'Monthly Support & Maintenance',
     description:
-      'Dedicated monthly engineering capacity to keep your software secure, performant, backed up, and continuously enhanced as your business grows.',
-    highlights: [
-      'Priority issue resolution & infrastructure monitoring',
-      'Scheduled security patches & dependency maintenance',
-      'Monthly capacity for new features & UI refinements',
+      'Best when you already have a website or software running and want a dependable engineer on call to fix bugs, update features, and watch backups.',
+    points: [
+      'Fast response when something breaks or slows down',
+      'Routine server, security, and dependency updates',
+      'Monthly hours included for small feature additions',
     ],
   },
   {
-    badge: 'Strategic Guidance',
-    title: 'Technology Advisory',
+    title: 'Modifying & Fixing Existing Code',
     description:
-      'Focused consulting for leadership teams planning digital transformation, evaluating technical vendors, or modernizing legacy operations.',
-    highlights: [
-      'Architecture, performance & security assessments',
-      'Technology stack & cloud cost optimization',
-      'Actionable implementation roadmap for your team',
+      'Best when an older program needs new features added, speed improvements, or bug fixes after its original developer moved on.',
+    points: [
+      'Honest review of your current code & database',
+      'Targeted fixes without rewriting everything unnecessarily',
+      'Clean documentation so future updates stay simple',
     ],
   },
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-  const modelTabs = document.querySelectorAll('.model-tab');
+  const tabs = document.querySelectorAll('.model-tab');
   const card = document.getElementById('engagement-card');
-  if (!card || modelTabs.length === 0) return;
+  if (!card || tabs.length === 0) return;
 
   const renderModel = (index) => {
     const m = ENGAGEMENT_MODELS[index];
     if (!m) return;
     card.innerHTML = `
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-3 max-w-xl">
-          <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full aqua-pill">${m.badge}</span>
-          <h3 class="font-display text-2xl font-bold text-[#0b1f3a]">${m.title}</h3>
+      <div class="grid md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-7 space-y-2.5">
+          <h3 class="font-display text-xl font-bold text-[#0b1f3a]">${m.title}</h3>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${m.description}</p>
         </div>
-        <div class="md:w-80 shrink-0 p-5 rounded-xl bg-[#0b1f3a] text-white space-y-3 shadow-lg">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[#83d7ea]">Key Inclusions</div>
-          ${m.highlights
+        <div class="md:col-span-5 space-y-2 border-t md:border-t-0 md:border-l border-slate-200 pt-4 md:pt-0 md:pl-6">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">What is included</div>
+          ${m.points
             .map(
-              (h) => `
-            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-100">
-              <span class="text-[#83d7ea] font-bold mt-0.5">&#10003;</span>
-              <span>${h}</span>
+              (p) => `
+            <div class="flex items-start gap-2 text-sm text-slate-700">
+              <span class="text-[#0369a1] font-semibold">&ndash;</span>
+              <span>${p}</span>
             </div>
           `
             )
@@ -68,9 +64,9 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   };
 
-  modelTabs.forEach((tab) => {
+  tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      modelTabs.forEach((t) => t.classList.remove('active'));
+      tabs.forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
       renderModel(Number(tab.dataset.model));
     });

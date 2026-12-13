@@ -1,84 +1,59 @@
-// Home Page — Interactive 5-Phase Delivery Blueprint Studio
+// Home Page — Simple Interactive Step Notes
 
-const LIFECYCLE_STAGES = [
+const WORK_STEPS = [
   {
-    code: 'Phase 01 · Discovery & Scope',
-    progress: 20,
-    title: 'Requirements & Feasibility Mapping',
-    summary:
-      'We analyze your business workflows, user roles, and technical constraints to establish a clear scope document, milestone roadmap, and transparent estimate prior to development.',
-    deliverables: ['Functional Specification', 'Milestone Roadmap', 'Transparent Estimate'],
+    step: '1. Talk it through',
+    heading: 'Tell us what is slowing your team down',
+    text: 'We start with a straightforward call or chat—no jargon. You walk us through how your business works today and what you want the software or website to do.',
+    note: 'You leave the call with a plain-English summary, timeline, and clear cost estimate.',
   },
   {
-    code: 'Phase 02 · Architecture & Design',
-    progress: 40,
-    title: 'System, Database & UI Blueprinting',
-    summary:
-      'We design normalized data schemas, API contracts, security controls, and responsive interface prototypes so every layer of the platform integrates cleanly.',
-    deliverables: ['Data & API Architecture', 'Security Model', 'Interactive UI Design'],
+    step: '2. Sketch & agree',
+    heading: 'See screens and structure before coding starts',
+    text: 'We map out the pages, user roles, and database fields so you know exactly what is being built and can request changes early.',
+    note: 'Everything is confirmed upfront so there are no surprises later.',
   },
   {
-    code: 'Phase 03 · Core Engineering',
-    progress: 60,
-    title: 'Iterative Development & Quality Assurance',
-    summary:
-      'Modular, maintainable software built in weekly milestones with automated testing, version control, and live staging previews for stakeholder review.',
-    deliverables: ['Staging Previews', 'Automated QA Checks', 'Clean Source Repository'],
+    step: '3. Build & test',
+    heading: 'Working progress you can actually click',
+    text: 'As we write and test the code, we share preview links so you and your staff can try real screens and give feedback along the way.',
+    note: 'Tested thoroughly before it ever touches live customers.',
   },
   {
-    code: 'Phase 04 · Production Deployment',
-    progress: 80,
-    title: 'Controlled Launch & Handover',
-    summary:
-      'Managed rollout to cloud or dedicated infrastructure with SSL encryption, environment hardening, automated backups, and complete technical documentation.',
-    deliverables: ['Production Setup', 'Automated Backups & SSL', '100% IP & Code Handover'],
-  },
-  {
-    code: 'Phase 05 · Managed Support',
-    progress: 100,
-    title: 'Continuous Operations & Evolution',
-    summary:
-      'Proactive post-launch monitoring, rapid issue resolution, security patching, and iterative feature enhancements as your organization scales.',
-    deliverables: ['Uptime Monitoring', 'Security Patching', 'Dedicated Support Channel'],
+    step: '4. Launch & look after',
+    heading: 'Smooth handover plus ongoing care',
+    text: 'We deploy the finished site or software, set up backups, show your team how to use it, and stay available whenever you need fixes or updates.',
+    note: 'You own 100% of the code and accounts.',
   },
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-  const stageBtns = document.querySelectorAll('.stage-btn');
-  const panel = document.getElementById('lifecycle-panel');
-  if (!panel || stageBtns.length === 0) return;
+  const btns = document.querySelectorAll('.work-step-btn');
+  const box = document.getElementById('work-step-detail');
+  if (!box || btns.length === 0) return;
 
-  const renderStage = (index) => {
-    const s = LIFECYCLE_STAGES[index];
-    if (!s) return;
-    panel.innerHTML = `
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-semibold uppercase tracking-wider text-[#0284c7]">${s.code}</span>
-        <span class="font-mono text-xs font-semibold text-[#0b1f3a]">${s.progress}%</span>
-      </div>
-      <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
-        <div class="h-full rounded-full transition-all duration-300" style="width: ${s.progress}%; background: linear-gradient(90deg, #0b1f3a 0%, #0284c7 55%, #83d7ea 100%);"></div>
-      </div>
-      <h3 class="font-display text-lg font-bold text-[#0b1f3a]">${s.title}</h3>
-      <p class="text-sm text-slate-600 leading-relaxed">${s.summary}</p>
-      <div class="pt-3 border-t border-slate-200">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Key Deliverables</div>
-        <div class="flex flex-wrap gap-2">
-          ${s.deliverables
-            .map((d) => `<span class="text-xs px-2.5 py-1 rounded-md bg-white text-[#0b1f3a] border border-slate-200 font-medium shadow-sm">${d}</span>`)
-            .join('')}
-        </div>
-      </div>
+  const render = (i) => {
+    const item = WORK_STEPS[i];
+    if (!item) return;
+    box.innerHTML = `
+      <div class="text-xs font-medium text-[#0369a1] mb-1">${item.step}</div>
+      <h3 class="font-display text-lg font-bold text-[#0b1f3a] mb-2">${item.heading}</h3>
+      <p class="text-sm text-slate-600 leading-relaxed mb-4">${item.text}</p>
+      <p class="text-xs text-slate-500 border-t border-slate-200 pt-3">${item.note}</p>
     `;
   };
 
-  stageBtns.forEach((btn) => {
+  btns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      stageBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderStage(Number(btn.dataset.stage));
+      btns.forEach((b) => {
+        b.classList.remove('bg-[#0b1f3a]', 'text-white', 'border-[#0b1f3a]');
+        b.classList.add('bg-slate-50', 'text-[#0b1f3a]', 'border-slate-200');
+      });
+      btn.classList.remove('bg-slate-50', 'text-[#0b1f3a]', 'border-slate-200');
+      btn.classList.add('bg-[#0b1f3a]', 'text-white', 'border-[#0b1f3a]');
+      render(Number(btn.dataset.step));
     });
   });
 
-  renderStage(0);
+  render(0);
 });
