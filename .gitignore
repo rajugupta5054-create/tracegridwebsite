@@ -1,4 +1,5 @@
-# Local runtime data & Python cache
+# Local runtime data, env secrets & Python cache
+.env
 data/
 __pycache__/
 *.pyc

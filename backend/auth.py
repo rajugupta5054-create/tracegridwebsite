@@ -43,14 +43,34 @@ def is_admin_configured() -> bool:
     )
 
 
-def get_auth_config_status() -> dict:
+def is_valid_password_hash_format(stored_hash: str) -> bool:
+    """Return True if stored_hash follows pbkdf2_sha256$<iters>$<salt>$<hex>."""
+    try:
+        scheme, iter_str, salt, expected_hex = stored_hash.split("$", 3)
+        if scheme != "pbkdf2_sha256" or int(iter_str) <= 0:
+            return False
+        if not salt or not expected_hex:
+            return False
+        bytes.fromhex(expected_hex)
+        return True
+    except (ValueError, AttributeError):
+        return False
+
+
+def get_auth_config_status(include_username: bool = False) -> dict:
     """Return non-sensitive security config health details for the admin UI."""
-    return {
-        "admin_configured": is_admin_configured(),
-        "username": get_configured_username(),
-        "password_mode": "hash" if os.environ.get("ADMIN_PASSWORD_HASH", "").strip() else ("env_password" if os.environ.get("ADMIN_PASSWORD", "").strip() else "unconfigured"),
+    env_hash = os.environ.get("ADMIN_PASSWORD_HASH", "").strip()
+    env_pass = os.environ.get("ADMIN_PASSWORD", "").strip()
+    mode = "hash" if env_hash else ("env_password" if env_pass else "unconfigured")
+    payload = {
+        "admin_configured": bool(env_hash or env_pass),
+        "password_mode": mode,
+        "password_hash_valid": True if mode != "hash" else is_valid_password_hash_format(env_hash),
         "persistent_session_secret": bool(os.environ.get("SESSION_SECRET", "").strip()),
     }
+    if include_username:
+        payload["username"] = get_configured_username()
+    return payload
 
 
 def hash_password(plain_password: str) -> str:

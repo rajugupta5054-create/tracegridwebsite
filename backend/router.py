@@ -22,6 +22,7 @@ from backend.auth import (
     get_configured_username,
     get_session,
     is_admin_configured,
+    is_valid_password_hash_format,
     record_login_failure,
     verify_login_csrf_token,
     verify_session_csrf,
@@ -241,7 +242,7 @@ def handle_request(
                         "authenticated": True,
                         "username": session["username"],
                         "csrf_token": session["csrf_token"],
-                        "auth_config": get_auth_config_status(),
+                        "auth_config": get_auth_config_status(include_username=True),
                         "email_config": get_email_config_status(),
                     },
                     [("Cache-Control", "no-store, private")],
@@ -251,7 +252,7 @@ def handle_request(
                 {
                     "authenticated": False,
                     "login_csrf_token": generate_login_csrf_token(),
-                    "auth_config": get_auth_config_status(),
+                    "auth_config": get_auth_config_status(include_username=False),
                 },
                 [("Cache-Control", "no-store, private")],
             )
@@ -277,7 +278,7 @@ def handle_request(
                         "services": get_distinct_services(),
                         "statuses": list(ALLOWED_STATUSES),
                         "email_config": get_email_config_status(),
-                        "auth_config": get_auth_config_status(),
+                        "auth_config": get_auth_config_status(include_username=True),
                     },
                     [("Cache-Control", "no-store, private")],
                 )
@@ -369,6 +370,16 @@ def handle_request(
                     503,
                     {
                         "error": "Administrator credentials are not configured on the server. Set ADMIN_PASSWORD or ADMIN_PASSWORD_HASH in environment variables."
+                    },
+                    [("Cache-Control", "no-store, private")],
+                )
+
+            env_hash = os.environ.get("ADMIN_PASSWORD_HASH", "").strip()
+            if env_hash and not is_valid_password_hash_format(env_hash):
+                return json_resp(
+                    503,
+                    {
+                        "error": "ADMIN_PASSWORD_HASH is not a valid pbkdf2_sha256 hash. Remove ADMIN_PASSWORD_HASH and set ADMIN_PASSWORD instead, or generate a valid hash with `python -m backend.auth --hash-password`."
                     },
                     [("Cache-Control", "no-store, private")],
                 )

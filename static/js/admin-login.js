@@ -17,8 +17,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (csrfInput && data.login_csrf_token) {
       csrfInput.value = data.login_csrf_token;
     }
-    if (warnBox && data.auth_config && !data.auth_config.admin_configured) {
-      warnBox.classList.remove('hidden');
+    if (warnBox && data.auth_config) {
+      if (!data.auth_config.admin_configured) {
+        warnBox.classList.remove('hidden');
+      } else if (data.auth_config.password_hash_valid === false) {
+        const titleEl = document.getElementById('config-warning-title');
+        const bodyEl = document.getElementById('config-warning-body');
+        if (titleEl) titleEl.textContent = 'Invalid ADMIN_PASSWORD_HASH Format';
+        if (bodyEl) {
+          bodyEl.innerHTML =
+            'ADMIN_PASSWORD_HASH is set, but it is not a valid <code class="font-mono text-[#172b3a]">pbkdf2_sha256$...</code> hash. Remove <code class="font-mono text-[#172b3a]">ADMIN_PASSWORD_HASH</code> in Render Environment and use <code class="font-mono text-[#172b3a]">ADMIN_PASSWORD</code> with your chosen password instead.';
+        }
+        warnBox.classList.remove('hidden');
+      }
     }
   } catch (e) {
     showErr('Unable to verify server security status. Please refresh.');
