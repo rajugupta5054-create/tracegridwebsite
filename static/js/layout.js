@@ -149,7 +149,7 @@ function renderStudioChrome() {
               <span class="font-mono tracking-wide text-[#ffffff]">UDYAM-TN-28-0238013</span>
             </div>
             <div>
-              &copy; 2026 TraceGrid Solutions. Premium Sky Blue. Clean White. Real Software Solutions.
+              &copy; 2026 TraceGrid Solutions. Real Software Solutions.
             </div>
           </div>
         </div>
